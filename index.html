@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ম্যাথ ধাপ ব্যাখ্যা</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e1d8;--acc:#2f6fed;--accbg:#e8f0ff;--ok:#0f7b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--card:#1e2128;--ink:#e8eaf0;--mute:#9aa1ae;--line:#2d313b;--acc:#7aa5ff;--accbg:#22314f;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--card:#1e2128;--ink:#e8eaf0;--mute:#9aa1ae;--line:#2d313b;--acc:#7aa5ff;--accbg:#22314f;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.6}
+main{max-width:780px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;transition:all .15s}
+.tab:hover{border-color:var(--acc)}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
+.title{font-weight:600;margin:6px 0 12px;font-size:1.05rem;line-height:1.6;background:var(--card);padding:12px 14px;border-radius:12px;border-left:4px solid var(--acc);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.step.open{border-color:var(--acc)}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.8rem;display:grid;place-items:center;font-weight:600}
+.m{font-size:1.1rem;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.chev{color:var(--mute);transition:transform .2s;font-size:1.2rem}
+.step.open .chev{transform:rotate(90deg)}
+.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line)}
+.step.open .why{display:block}
+.why b{color:var(--acc)}
+.controls{display:flex;gap:8px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ctrl-group{display:flex;gap:8px}
+.ctrl-btn{border:1px solid var(--line);background:var(--card);color:var(--mute);padding:5px 12px;border-radius:8px;font:inherit;font-size:.82rem;cursor:pointer}
+.ctrl-btn:hover{color:var(--ink);border-color:var(--acc)}
+
+/* বইয়ের মতো লব-হর ভগ্নাংশ স্টাইল */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:0.88em;line-height:1.15}
+.frac .top{border-bottom:1.2px solid currentColor;padding:0 3px 1px;display:block;text-align:center}
+.frac .bot{padding:1px 3px 0;display:block;text-align:center}
+sup{font-size:0.72em;line-height:0}
+sub{font-size:0.72em;line-height:0}
+
+.chapters{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
+.chip.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.note{color:var(--mute);font-size:.85rem;margin:8px 0}
+.err{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.sum{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:14px 0 8px}
+.sum h3{font-size:.95rem;margin:12px 0 4px;color:var(--acc)}
+.sum h3:first-child{margin-top:0}
+.sum ol{margin:0;padding-left:20px;font-size:.95rem}
+.sum p{margin:0;font-size:.95rem}
+.sum .go{display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid var(--acc);border-radius:99px;background:var(--accbg);color:var(--acc);font:inherit;font-size:.85rem;cursor:pointer}
+.sum .sim{font-size:.92rem;margin:2px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>🧮 ম্যাথ ধাপ ব্যাখ্যা</h1>
+<p class="sub">চ্যাপ্টার বেছে নাও, তারপর সমস্যা বেছে যেকোনো লাইনে ট্যাপ করে ব্যাখ্যা দেখো।</p>
+<div class="chapters" id="chapters"></div>
+<div class="tabs" id="tabs"></div>
+<div class="controls">
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="openAll">সব ব্যাখ্যা খুলুন</button>
+    <button class="ctrl-btn" id="closeAll">সব বন্ধ করুন</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="prevBtn">← আগের</button>
+    <button class="ctrl-btn" id="nextBtn">পরের →</button>
+  </div>
+</div>
+<div id="out"></div>
+<p class="note" id="status"></p>
+</main>
+<script>
+// ডেটা ফাইলের ঠিকানা: এখানে নিজের হোস্ট করা chapters.json-এর লিংক বসানো যাবে।
+// একই ফোল্ডারে থাকলে নিচেরটাই ঠিক আছে।
+var DATA_URL = "chapters.json";
+var CACHE_KEY = "mathsteps_data_v1";
+
+var $=function(i){return document.getElementById(i)};
+var chaptersEl=$("chapters"),tabs=$("tabs"),out=$("out"),statusEl=$("status");
+var DATA=null,ci=0,pi=0;
+
+function mk(tag,cls,html){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(html!=null)e.innerHTML=html;
+  return e;
+}
+function saveCache(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d))}catch(e){}}
+function loadCache(){try{var s=localStorage.getItem(CACHE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function saveSel(){try{localStorage.setItem("mathsteps_sel",JSON.stringify([ci,pi]))}catch(e){}}
+function loadSel(){try{return JSON.parse(localStorage.getItem("mathsteps_sel"))||[0,0]}catch(e){return [0,0]}}
+
+function renderProblem(p){
+  out.innerHTML="";
+  out.appendChild(mk("div","title",p.title));
+  p.steps.forEach(function(s,i){
+    var box=mk("div","step"),b=mk("button","row");
+    b.setAttribute("aria-expanded","false");
+    b.appendChild(mk("span","n",String(i+1)));
+    b.appendChild(mk("span","m",s.math));
+    b.appendChild(mk("span","chev","›"));
+    var w=mk("div","why");
+    w.appendChild(mk("b",null,"ব্যাখ্যা: "));
+    w.appendChild(document.createTextNode(s.why));
+    b.onclick=function(){
+      var o=box.classList.toggle("open");
+      b.setAttribute("aria-expanded",o);
+    };
+    box.appendChild(b);box.appendChild(w);out.appendChild(box);
+  });
+  renderSummary(p);
+}
+
+function tx(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e}
+function renderSummary(p){
+  var m=p.summary;if(!m)return;
+  var c=mk("div","sum");
+  c.appendChild(tx("h3",null,"ধাপের সারকথা"));
+  var ol=document.createElement("ol");
+  (m.steps||[]).forEach(function(s){ol.appendChild(tx("li",null,s))});
+  c.appendChild(ol);
+  c.appendChild(tx("h3",null,"এ ধরনের অঙ্ক করার নিয়ম"));
+  c.appendChild(tx("p",null,m.method||""));
+  if(m.similar&&m.similar.length){
+    c.appendChild(tx("h3",null,"মিল আছে যেগুলোর সঙ্গে"));
+    var ps=DATA.chapters[ci].problems;
+    m.similar.forEach(function(s){
+      var row=mk("div","sim"),idx=-1;
+      ps.forEach(function(q,k){if(q.label===s.label)idx=k});
+      var g=tx("button","go",s.label);
+      if(idx>=0)g.onclick=function(){pickProblem(idx)};
+      row.appendChild(g);
+      row.appendChild(document.createTextNode(s.note||""));
+      c.appendChild(row);
+    });
+  }
+  if(m.tip){c.appendChild(tx("h3",null,"টিপ"));c.appendChild(tx("p",null,m.tip))}
+  out.appendChild(c);
+}
+
+function pickProblem(i){
+  var ps=DATA.chapters[ci].problems;
+  if(i<0)i=ps.length-1;
+  if(i>=ps.length)i=0;
+  pi=i;saveSel();
+  [].forEach.call(tabs.children,function(t,k){t.classList.toggle("on",k===i)});
+  renderProblem(ps[i]);
+  window.scrollTo(0,0);
+}
+
+function pickChapter(c,keepProblem){
+  ci=c;if(!keepProblem)pi=0;
+  [].forEach.call(chaptersEl.children,function(t,k){t.classList.toggle("on",k===c)});
+  tabs.innerHTML="";
+  DATA.chapters[c].problems.forEach(function(p,i){
+    var t=mk("button","tab",p.label);
+    t.onclick=function(){pickProblem(i)};
+    tabs.appendChild(t);
+  });
+  pickProblem(pi);
+}
+
+function build(){
+  chaptersEl.innerHTML="";
+  DATA.chapters.forEach(function(c,i){
+    var b=mk("button","chip",c.title);
+    b.onclick=function(){pickChapter(i,false)};
+    chaptersEl.appendChild(b);
+  });
+  var sel=loadSel();
+  if(sel[0]>=DATA.chapters.length||sel[1]>=DATA.chapters[sel[0]].problems.length)sel=[0,0];
+  ci=sel[0];pi=sel[1];
+  pickChapter(ci,true);
+}
+
+function show(d,msg){
+  DATA=d;build();
+  statusEl.textContent=msg+" · আপডেট: "+(d.updated||"")+" · চ্যাপ্টার "+d.chapters.length+"টি";
+}
+
+function start(){
+  var cached=loadCache();
+  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+    .then(function(d){saveCache(d);show(d,"সর্বশেষ ডেটা")})
+    .catch(function(){
+      if(cached){show(cached,"অফলাইন (সেভ করা ডেটা)")}
+      else{out.innerHTML='<div class="err">ডেটা লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</div>'}
+    });
+}
+
+$("openAll").onclick=function(){
+  document.querySelectorAll(".step").forEach(function(el){
+    el.classList.add("open");el.querySelector(".row").setAttribute("aria-expanded","true");
+  });
+};
+$("closeAll").onclick=function(){
+  document.querySelectorAll(".step").forEach(function(el){
+    el.classList.remove("open");el.querySelector(".row").setAttribute("aria-expanded","false");
+  });
+};
+$("prevBtn").onclick=function(){pickProblem(pi-1)};
+$("nextBtn").onclick=function(){pickProblem(pi+1)};
+
+// অফলাইন সাপোর্ট: পেজ ও ডেটা ফোনে সেভ করে রাখে (sw.js)
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+
+start();
+</script>
+</body>
+</html>
