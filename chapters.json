@@ -1,0 +1,398 @@
+{
+ "version": 1,
+ "updated": "2026-12-13",
+ "chapters": [
+  {
+   "id": "ode-1",
+   "title": "ODE — অন্তরক সমীকরণ গঠন",
+   "problems": [
+    {
+     "label": "সমস্যা-১৫",
+     "title": "সমস্যা-১৫: xy<sup>2</sup> = ax + b ln x (যেখানে a ও b ধ্রুবক) হতে একটি সাধারণ অন্তরক সমীকরণ গঠন কর এবং সমীকরণটি চিহ্নিত কর।",
+     "steps": [
+      {
+       "math": "xy<sup>2</sup> = ax + b ln x &nbsp;&nbsp;··· (1)",
+       "why": "এটি প্রদত্ত মূল সমীকরণ। এখানে দুটি অবাধ ধ্রুবক 'a' এবং 'b' আছে। ধ্রুবকগুলো অপসারণ করতে পর্যায়ক্রমে অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y<sup>2</sup> = a + <span class=\"frac\"><span class=\"top\">b</span><span class=\"bot\">x</span></span>",
+       "why": "সমীকরণ (1)-কে x এর সাপেক্ষে প্রথমবার অন্তরীকরণ করা হলো। বামপক্ষে xy² এর জন্য গুণের সূত্র (uv) ব্যবহার করা হয়েছে: x·(2y·dy/dx) + y²·1। ডানপক্ষে ax এর অন্তরজ a এবং b ln x এর অন্তরজ b/x।"
+      },
+      {
+       "math": "2x<sup>2</sup>y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + xy<sup>2</sup> = ax + b &nbsp;&nbsp;··· (2)",
+       "why": "ডানপক্ষের ভগ্নাংশ (b/x) দূর করার জন্য পুরো সমীকরণটিকে x দ্বারা গুণ করা হলো, যাতে পরবর্তী ধাপে 'b' ধ্রুবকটি একা হয়ে যায়।"
+      },
+      {
+       "math": "2x<sup>2</sup>y <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 2x<sup>2</sup>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> + 4xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y<sup>2</sup> = a + 0",
+       "why": "সমীকরণ (2)-কে x এর সাপেক্ষে দ্বিতীয়বার অন্তরীকরণ করা হলো। এতে ধ্রুবক 'b' শূন্য (0) হয়ে ভ্যানিশ হয়ে গেল। বামপক্ষে গুণের সূত্র প্রয়োগ করা হয়েছে।"
+      },
+      {
+       "math": "2x<sup>2</sup>y <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 2x<sup>2</sup>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> + 6xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y<sup>2</sup> = a &nbsp;&nbsp;··· (3)",
+       "why": "সদৃশ পদগুলো যোগ করা হলো: 4xy(dy/dx) + 2xy(dy/dx) = 6xy(dy/dx)। এখন সমীকরণে শুধু একটি ধ্রুবক 'a' অবশিষ্ট আছে।"
+      },
+      {
+       "math": "[2x<sup>2</sup>y <span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> + 2x<sup>2</sup>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)(<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span>) + 4xy <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span>] + [4x<sup>2</sup>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)(<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span>) + 4x(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup>] + [6xy <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 6x(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> + 6y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>] + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "বাকি থাকা ধ্রুবক 'a' অপসারণের জন্য সমীকরণ (3)-কে x এর সাপেক্ষে তৃতীয়বার অন্তরীকরণ করা হলো। ডানপক্ষে 'a' এর অন্তরজ 0 হয়েছে এবং বামপক্ষের প্রতিটি পদের আলাদা অন্তরীকরণ করা হয়েছে।"
+      },
+      {
+       "math": "2x<sup>2</sup>y <span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> + 6x<sup>2</sup>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)(<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span>) + 10xy <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 10x(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> + 8y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "একই জাতীয় পদগুলো যোগ করে সাজানো হলো: (2+4)x²(dy/dx)(d²y/dx²), (4+6)xy(d²y/dx²), (4+6)x(dy/dx)² এবং (6+2)y(dy/dx)। এটাই নির্ণেয় সাধারণ অন্তরক সমীকরণ।"
+      },
+      {
+       "math": "চিহ্নিতকরণ: এটি ৩য় ক্রমের (3rd order) একটি অরৈখিক (Non-linear) সাধারণ অন্তরক সমীকরণ।",
+       "why": "কারণ: সর্বোচ্চ ডেরিভেটিভ d³y/dx³ থাকায় ক্রম ৩। এছাড়া অধীন চলক y ও ডেরিভেটিভ গুণ আকারে আছে এবং (dy/dx)² পদে ডেরিভেটিভের ঘাত ২ হওয়ায় এটি অরৈখিক।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-১৬",
+     "title": "সমস্যা-১৬: একটি অন্তরক সমীকরণ গঠন কর যার একটি বিশেষ সমাধান y = e<sup>x</sup> cos 4x।",
+     "steps": [
+      {
+       "math": "y = e<sup>x</sup> cos 4x &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে দুটি ধ্রুবক (1 ও 4 বা দুটি ত্রিকোণমিতিক অংশ) অপসারণ বা মূল রাশি ফিরিয়ে আনার জন্য একে দুইবার অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = e<sup>x</sup> cos 4x − 4e<sup>x</sup> sin 4x",
+       "why": "(1) নং সমীকরণকে x এর সাপেক্ষে প্রথমবার অন্তরীকরণ করা হলো। গুণের সূত্র (uv): eˣ·(−4 sin 4x) + cos 4x·(eˣ)।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = y − 4e<sup>x</sup> sin 4x &nbsp;⇒&nbsp; <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − y = −4e<sup>x</sup> sin 4x &nbsp;&nbsp;··· (2)",
+       "why": "(1) নং থেকে eˣ cos 4x এর পরিবর্তে y বসানো হলো এবং y-কে বামপাশে আনা হলো যাতে পরের অন্তরীকরণ সহজ হয়।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = −4e<sup>x</sup> sin 4x − 16e<sup>x</sup> cos 4x",
+       "why": "(2) নং সমীকরণকে x এর সাপেক্ষে পুনরায় অন্তরীকরণ করা হলো। ডানপক্ষে −4eˣ sin 4x কে গুণের সূত্রে অন্তরীকরণ করে −4eˣ sin 4x − 16eˣ cos 4x পাওয়া গেছে।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = (<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − y) − 16y",
+       "why": "(2) নং থেকে −4eˣ sin 4x এর মান (dy/dx − y) এবং (1) নং থেকে eˣ cos 4x এর মান y বসানো হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − 2<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 17y = 0",
+       "why": "ডানপক্ষের সব পদ বামপাশে এনে যোগ-বিয়োগ করা হলো: −dy/dx − dy/dx = −2(dy/dx) এবং y + 16y = 17y। ইহাই নির্ণেয় অন্তরক সমীকরণ।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-১৭",
+     "title": "সমস্যা-১৭: যে অন্তরক সমীকরণের সমাধান xy = ae<sup>x</sup> + be<sup>−x</sup> + x<sup>2</sup> তা নির্ণয় কর।",
+     "steps": [
+      {
+       "math": "xy = ae<sup>x</sup> + be<sup>−x</sup> + x<sup>2</sup> &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে দুটি অবাধ ধ্রুবক 'a' ও 'b' আছে, তাই সমীকরণটিকে দুইবার অন্তরীকরণ করতে হবে। (সহজ লেখার জন্য dy/dx কে y₁ এবং d²y/dx² কে y₂ ধরা হয়েছে)।"
+      },
+      {
+       "math": "xy<sub>1</sub> + y = ae<sup>x</sup> − be<sup>−x</sup> + 2x &nbsp;&nbsp;··· (2)",
+       "why": "(1) নং কে x এর সাপেক্ষে প্রথমবার অন্তরীকরণ করা হলো। বামপক্ষে xy এর অন্তরজ x·y₁ + y·1 এবং ডানপক্ষে e⁻ˣ এর অন্তরজ −e⁻ˣ ও x² এর অন্তরজ 2x।"
+      },
+      {
+       "math": "xy<sub>2</sub> + y<sub>1</sub> + y<sub>1</sub> = ae<sup>x</sup> + be<sup>−x</sup> + 2",
+       "why": "(2) নং কে x এর সাপেক্ষে দ্বিতীয়বার অন্তরীকরণ করা হলো। বামপক্ষে xy₁ এর অন্তরজ xy₂ + y₁ এবং y এর অন্তরজ y₁। ডানপক্ষে −be⁻ˣ পুনরায় অন্তরীকরণ হয়ে +be⁻ˣ হয়েছে।"
+      },
+      {
+       "math": "xy<sub>2</sub> + 2y<sub>1</sub> = (xy − x<sup>2</sup>) + 2",
+       "why": "(1) নং সমীকরণ থেকে পাই, aeˣ + be⁻ˣ = xy − x²। এই মানটি ডানপক্ষে বসিয়ে ধ্রুবক a ও b অপসারণ করা হলো।"
+      },
+      {
+       "math": "xy<sub>2</sub> + 2y<sub>1</sub> − xy + x<sup>2</sup> − 2 = 0 &nbsp;&nbsp;[অথবা, x<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 2<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − xy + x<sup>2</sup> − 2 = 0]",
+       "why": "ডানপক্ষের পদগুলো বামপাশে এনে সাজিয়ে লেখা হলো। ইহাই নির্ণেয় অন্তরক সমীকরণ।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-১৮",
+     "title": "সমস্যা-১৮: যে অন্তরক সমীকরণের সমাধান xy = ae<sup>x</sup> + be<sup>−x</sup> + c তা নির্ণয় কর।",
+     "steps": [
+      {
+       "math": "xy = ae<sup>x</sup> + be<sup>−x</sup> + c &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে তিনটি অবাধ ধ্রুবক a, b এবং c আছে। তাই সমীকরণটিকে পর্যায়ক্রমে তিনবার অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "xy<sub>1</sub> + y = ae<sup>x</sup> − be<sup>−x</sup> &nbsp;&nbsp;··· (2)",
+       "why": "(1) নং কে x এর সাপেক্ষে প্রথমবার অন্তরীকরণ করা হলো। ধ্রুবক 'c' এর অন্তরজ 0 হয়ে গেছে।"
+      },
+      {
+       "math": "xy<sub>2</sub> + y<sub>1</sub> + y<sub>1</sub> = ae<sup>x</sup> + be<sup>−x</sup>",
+       "why": "(2) নং কে x এর সাপেক্ষে দ্বিতীয়বার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "xy<sub>2</sub> + 2y<sub>1</sub> = xy − c &nbsp;&nbsp;··· (3)",
+       "why": "(1) নং সমীকরণ থেকে aeˣ + be⁻ˣ এর পরিবর্তে (xy − c) বসানো হলো এবং y₁ + y₁ = 2y₁ লেখা হলো।"
+      },
+      {
+       "math": "xy<sub>3</sub> + y<sub>2</sub> + 2y<sub>2</sub> = xy<sub>1</sub> + y − 0",
+       "why": "অবশিষ্ট ধ্রুবক 'c' অপসারণের জন্য (3) নং কে x এর সাপেক্ষে তৃতীয়বার অন্তরীকরণ করা হলো। ডানপক্ষে xy এর অন্তরজ xy₁ + y এবং c এর অন্তরজ 0।"
+      },
+      {
+       "math": "xy<sub>3</sub> + 3y<sub>2</sub> − xy<sub>1</sub> − y = 0 &nbsp;&nbsp;[অথবা, x<span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> + 3<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − y = 0]",
+       "why": "সদৃশ পদ যোগ করে (y₂ + 2y₂ = 3y₂) এবং ডানপক্ষের পদগুলো বামপাশে এনে সাজানো হলো। ইহাই নির্ণেয় অন্তরক সমীকরণ।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-১৯",
+     "title": "সমস্যা-১৯: একটি অন্তরক সমীকরণ নির্ণয় কর, যার সাধারণ সমাধান y = Ae<sup>x</sup> + Be<sup>2x</sup> + Ce<sup>3x</sup>।",
+     "steps": [
+      {
+       "math": "y = Ae<sup>x</sup> + Be<sup>2x</sup> + Ce<sup>3x</sup> &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে তিনটি অবাধ ধ্রুবক A, B, C আছে, তাই একে তিনবার অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = Ae<sup>x</sup> + 2Be<sup>2x</sup> + 3Ce<sup>3x</sup> &nbsp;&nbsp;··· (2)",
+       "why": "(1) নং কে প্রথমবার অন্তরীকরণ করা হলো (eᵐˣ এর অন্তরজ m·eᵐˣ সূত্রানুসারে)।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> = Ae<sup>x</sup> + 4Be<sup>2x</sup> + 9Ce<sup>3x</sup> &nbsp;&nbsp;··· (3)",
+       "why": "(2) নং কে দ্বিতীয়বার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> = Ae<sup>x</sup> + 8Be<sup>2x</sup> + 27Ce<sup>3x</sup> &nbsp;&nbsp;··· (4)",
+       "why": "(3) নং কে তৃতীয়বার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − y = Be<sup>2x</sup> + 2Ce<sup>3x</sup> &nbsp;&nbsp;··· (5)",
+       "why": "ধ্রুবক 'A' অপসারণের জন্য সমীকরণ (2) থেকে (1) বিয়োগ করা হলো: (Aeˣ − Aeˣ = 0)।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 2Be<sup>2x</sup> + 6Ce<sup>3x</sup> &nbsp;&nbsp;··· (6)",
+       "why": "আবার ধ্রুবক 'A' অপসারণের জন্য সমীকরণ (3) থেকে (2) বিয়োগ করা হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> − <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> = 4Be<sup>2x</sup> + 18Ce<sup>3x</sup> &nbsp;&nbsp;··· (7)",
+       "why": "একইভাবে সমীকরণ (4) থেকে (3) বিয়োগ করা হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> − 3<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2y = 2Ce<sup>3x</sup> &nbsp;&nbsp;··· (8)",
+       "why": "ধ্রুবক 'B' অপসারণের জন্য (6) − 2×(5) করা হলো: (2Be²ˣ − 2Be²ˣ = 0)।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> − 3<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 2<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 6Ce<sup>3x</sup> &nbsp;&nbsp;··· (9)",
+       "why": "আবার ধ্রুবক 'B' অপসারণের জন্য (7) − 2×(6) করা হলো: (4Be²ˣ − 4Be²ˣ = 0)।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>3</sup>y</span><span class=\"bot\">dx<sup>3</sup></span></span> − 6<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + 11<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − 6y = 0",
+       "why": "সবশেষে ধ্রুবক 'C' অপসারণের জন্য (9) − 3×(8) করা হলো: (6Ce³ˣ − 6Ce³ˣ = 0)। সব ধ্রুবক অপসারিত হয়ে নির্ণেয় অন্তরক সমীকরণ পাওয়া গেল।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২০",
+     "title": "সমস্যা-২০: দেখাও যে, সমকেন্দ্রিক যে বৃত্তগোত্রের কেন্দ্র মূল বিন্দুতে তাদের অন্তরক সমীকরণ x dx + y dy = 0। (অথবা: x<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup> বৃত্তসমূহের অন্তরক সমীকরণ নির্ণয় কর।)",
+     "steps": [
+      {
+       "math": "x<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup> &nbsp;&nbsp;··· (1)",
+       "why": "মূলবিন্দু (0,0) কেন্দ্রবিশিষ্ট এবং 'a' ব্যাসার্ধবিশিষ্ট সমকেন্দ্রিক বৃত্তগোত্রের সাধারণ সমীকরণ এটি, যেখানে 'a' একটি অবাধ ধ্রুবক।"
+      },
+      {
+       "math": "2x + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "একটি ধ্রুবক 'a' থাকায় (1) নং সমীকরণকে x এর সাপেক্ষে একবার অন্তরীকরণ করা হলো। ডানপক্ষে ধ্রুবক a² এর অন্তরজ 0।"
+      },
+      {
+       "math": "x + y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 &nbsp;⇒&nbsp; x dx + y dy = 0",
+       "why": "উভয় পক্ষকে 2 দ্বারা ভাগ করে এবং dx দ্বারা গুণ করলে নির্ণেয় অন্তরক সমীকরণটি পাওয়া যায়। (দেখানো হলো)"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২১",
+     "title": "সমস্যা-২১: দেখাও যে, যে সমস্ত বৃত্তগোত্র x অক্ষকে মূলবিন্দুতে স্পর্শ করে তার অন্তরক সমীকরণ (x<sup>2</sup> − y<sup>2</sup>) dy − 2xy dx = 0।",
+     "steps": [
+      {
+       "math": "x<sup>2</sup> + y<sup>2</sup> + 2fy = 0 &nbsp;&nbsp;··· (1)",
+       "why": "যেসব বৃত্ত x-অক্ষকে মূলবিন্দু (0,0)-তে স্পর্শ করে, তাদের কেন্দ্র y-অক্ষের উপর (0, −f) বিন্দুতে অবস্থিত। তাই বৃত্তের সমীকরণ এটি, যেখানে f অবাধ ধ্রুবক।"
+      },
+      {
+       "math": "2x + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2f <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "(1) নং সমীকরণকে x এর সাপেক্ষে একবার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "2xy + 2y<sup>2</sup> <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2fy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "2fy এর মান বসানোর সুবিধার্থে পুরো সমীকরণটিকে y দ্বারা গুণ করা হলো।"
+      },
+      {
+       "math": "2xy + 2y<sup>2</sup> <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + (−x<sup>2</sup> − y<sup>2</sup>) <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "(1) নং সমীকরণ থেকে পাই, 2fy = −x² − y²। এই মানটি বসিয়ে ধ্রুবক 'f' অপসারণ করা হলো।"
+      },
+      {
+       "math": "(y<sup>2</sup> − x<sup>2</sup>) <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2xy = 0",
+       "why": "dy/dx কমন নিয়ে যোগ-বিয়োগ করা হলো: (2y² − y² − x²) = (y² − x²)।"
+      },
+      {
+       "math": "(x<sup>2</sup> − y<sup>2</sup>) dy − 2xy dx = 0",
+       "why": "উভয় পক্ষকে −dx দ্বারা গুণ করে সাজিয়ে লেখা হলো। ইহাই নির্ণেয় অন্তরক সমীকরণ।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২২",
+     "title": "সমস্যা-২২: দেখাও যে, যে সমস্ত বৃত্তগোত্র y অক্ষকে মূলবিন্দুতে স্পর্শ করে তার অন্তরক সমীকরণ (x<sup>2</sup> − y<sup>2</sup>) dx + 2xy dy = 0।",
+     "steps": [
+      {
+       "math": "x<sup>2</sup> + y<sup>2</sup> + 2gx = 0 &nbsp;&nbsp;··· (1)",
+       "why": "যেসব বৃত্ত y-অক্ষকে মূলবিন্দু (0,0)-তে স্পর্শ করে, তাদের কেন্দ্র x-অক্ষের উপর (−g, 0) বিন্দুতে অবস্থিত। তাই বৃত্তের সমীকরণ এটি, যেখানে g অবাধ ধ্রুবক।"
+      },
+      {
+       "math": "2x + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + 2g = 0",
+       "why": "(1) নং সমীকরণকে x এর সাপেক্ষে একবার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "2x + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − <span class=\"frac\"><span class=\"top\">x<sup>2</sup> + y<sup>2</sup></span><span class=\"bot\">x</span></span> = 0",
+       "why": "(1) নং সমীকরণ থেকে পাই, 2g = −(x² + y²)/x। এই মানটি বসিয়ে ধ্রুবক 'g' অপসারণ করা হলো।"
+      },
+      {
+       "math": "2x<sup>2</sup> + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − x<sup>2</sup> − y<sup>2</sup> = 0",
+       "why": "ভগ্নাংশ দূর করার জন্য উভয় পক্ষকে x দ্বারা গুণ করা হলো।"
+      },
+      {
+       "math": "(x<sup>2</sup> − y<sup>2</sup>) + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 &nbsp;⇒&nbsp; (x<sup>2</sup> − y<sup>2</sup>) dx + 2xy dy = 0",
+       "why": "2x² − x² = x² বিয়োগ করে এবং পুরো সমীকরণকে dx দ্বারা গুণ করলে নির্ণেয় অন্তরক সমীকরণ পাওয়া যায়।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২৩",
+     "title": "সমস্যা-২৩: x অক্ষের উপর কেন্দ্র এবং মূলবিন্দুগামী বৃত্তদলের অন্তরক সমীকরণ গঠন কর।",
+     "steps": [
+      {
+       "math": "(x − a)<sup>2</sup> + (y − 0)<sup>2</sup> = a<sup>2</sup>",
+       "why": "ধরি বৃত্তের কেন্দ্র x-অক্ষের উপর (a, 0) বিন্দুতে। যেহেতু বৃত্তটি মূলবিন্দু (0,0) দিয়ে যায়, তাই এর ব্যাসার্ধ হবে 'a' (অবাধ ধ্রুবক)।"
+      },
+      {
+       "math": "x<sup>2</sup> − 2ax + a<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup> &nbsp;⇒&nbsp; x<sup>2</sup> + y<sup>2</sup> = 2ax &nbsp;&nbsp;··· (1)",
+       "why": "(x − a)² এর সূত্র ভেঙে উভয় পক্ষ থেকে a² বাদ দিয়ে বৃত্তের সরল সমীকরণ পাওয়া গেল।"
+      },
+      {
+       "math": "2x + 2y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 2a",
+       "why": "(1) নং সমীকরণকে x এর সাপেক্ষে একবার অন্তরীকরণ করা হলো।"
+      },
+      {
+       "math": "2x<sup>2</sup> + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 2ax",
+       "why": "ডানপক্ষের 2ax এর মান বসানোর জন্য উভয় পক্ষকে x দ্বারা গুণ করা হলো।"
+      },
+      {
+       "math": "2x<sup>2</sup> + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = x<sup>2</sup> + y<sup>2</sup>",
+       "why": "(1) নং সমীকরণ থেকে 2ax = x² + y² বসানো হলো, ফলে ধ্রুবক 'a' অপসারিত হলো।"
+      },
+      {
+       "math": "x<sup>2</sup> − y<sup>2</sup> + 2xy <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "ডানপক্ষের x² + y² বামপাশে এনে বিয়োগ (2x² − x² = x²) করে সাজানো হলো। ইহাই নির্ণেয় অন্তরক সমীকরণ।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২৪",
+     "title": "সমস্যা-২৪: দেখাও যে Ax<sup>2</sup> + By<sup>2</sup> = 1 এর অন্তরক সমীকরণ x[y(d<sup>2</sup>y/dx<sup>2</sup>) + (dy/dx)<sup>2</sup>] = y(dy/dx)। সমীকরণটির ক্রম ও মাত্রা কত?",
+     "steps": [
+      {
+       "math": "Ax<sup>2</sup> + By<sup>2</sup> = 1 &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে দুটি ধ্রুবক A ও B আছে, তাই দুইবার অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "2Ax + 2By <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 &nbsp;⇒&nbsp; By <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = −Ax",
+       "why": "(1) নং কে x এর সাপেক্ষে প্রথমবার অন্তরীকরণ করে Ax-কে ডানপাশে নেওয়া হলো।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span> <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = −<span class=\"frac\"><span class=\"top\">A</span><span class=\"bot\">B</span></span>",
+       "why": "ধ্রুবকগুলোকে একপাশে আলাদা করার জন্য উভয় পক্ষকে Bx দ্বারা ভাগ করা হলো। এতে ডানপাশে শুধু ধ্রুবক (−A/B) থাকল।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span> <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"top\">d</span><span class=\"bot\">dx</span></span>(<span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span>) · <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "x এর সাপেক্ষে দ্বিতীয়বার অন্তরীকরণ করা হলো। ডানপক্ষে ধ্রুবক (−A/B) এর অন্তরজ 0 হয়েছে এবং বামপক্ষে গুণের সূত্র (uv) প্রয়োগ করা হয়েছে।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span> <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + [<span class=\"frac\"><span class=\"top\">x(dy/dx) − y·1</span><span class=\"bot\">x<sup>2</sup></span></span>] <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "y/x কে ভাগের সূত্র (u/v) অনুযায়ী অন্তরীকরণ করা হলো: [x·(dy/dx) − y·1] / x²।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span> <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x</span></span>(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> − <span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x<sup>2</sup></span></span> <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+       "why": "বন্ধনী গুণ করে পদগুলো আলাদা করা হলো।"
+      },
+      {
+       "math": "xy <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + x(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup> − y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 &nbsp;⇒&nbsp; x[y <span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + (<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>2</sup>] = y <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>",
+       "why": "ভগ্নাংশ দূর করার জন্য পুরো সমীকরণটিকে x² দ্বারা গুণ করে সাজিয়ে লেখা হলো। (দেখানো হলো)"
+      },
+      {
+       "math": "ক্রম ও মাত্রা: সমীকরণটির ক্রম (Order) = ২ এবং মাত্রা (Degree) = ১।",
+       "why": "কারণ: সমীকরণে সর্বোচ্চ অন্তরজ d²y/dx² থাকায় এর ক্রম ২। এবং এই সর্বোচ্চ ক্রমের অন্তরজ d²y/dx² এর ঘাত (power) ১ হওয়ায় এর মাত্রা ১। (বি.দ্র.: বইয়ে ছাপার ভুলে ক্রম ১ লেখা থাকতে পারে, সঠিক উত্তর ক্রম ২ ও মাত্রা ১)।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২৫",
+     "title": "সমস্যা-২৫: দেখাও যে xy = c<sup>2</sup> আয়তকার অধিবৃত্ত গোত্রের অন্তরক সমীকরণ x dy + y dx = 0।",
+     "steps": [
+      {
+       "math": "xy = c<sup>2</sup> &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত আয়তকার অধিবৃত্ত গোত্রের সমীকরণ, যেখানে c একটি অবাধ ধ্রুবক।"
+      },
+      {
+       "math": "x <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y = 0",
+       "why": "একটি ধ্রুবক থাকায় (1) নং সমীকরণকে x এর সাপেক্ষে একবার অন্তরীকরণ করা হলো। বামপক্ষে xy এর গুণের সূত্র (x·dy/dx + y·1) এবং ডানপক্ষে ধ্রুবক c² এর অন্তরজ 0।"
+      },
+      {
+       "math": "x dy + y dx = 0",
+       "why": "উভয় পক্ষকে dx দ্বারা গুণ করলে নির্ণেয় অন্তরক সমীকরণ পাওয়া যায়। (দেখানো হলো)"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২৬",
+     "title": "সমস্যা-২৬: দেখাও যে y = (x<sup>2</sup> + c)e<sup>−x</sup> যেখানে c একটি ধ্রুবক, (dy/dx) + y = 2xe<sup>−x</sup> এর সাধারণ সমাধান। y(−1) = e + 3 শর্তে একটি নির্দিষ্ট সমাধান নির্ণয় কর।",
+     "steps": [
+      {
+       "math": "প্রথম অংশ: y = (x<sup>2</sup> + c)e<sup>−x</sup> &nbsp;⇒&nbsp; e<sup>x</sup>y = x<sup>2</sup> + c",
+       "why": "প্রদত্ত সমাধান সমীকরণটির উভয় পক্ষকে eˣ দ্বারা গুণ করা হলো যাতে ডানপাশে ধ্রুবক 'c' একা থাকে এবং সহজে অন্তরীকরণ করা যায়।"
+      },
+      {
+       "math": "e<sup>x</sup> <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + e<sup>x</sup>y = 2x",
+       "why": "x এর সাপেক্ষে অন্তরীকরণ করা হলো। বামপক্ষে গুণের সূত্র: eˣ·(dy/dx) + y·eˣ এবং ডানপক্ষে x² + c এর অন্তরজ 2x + 0।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y = 2xe<sup>−x</sup>",
+       "why": "উভয় পক্ষকে eˣ দ্বারা ভাগ করলে (অর্থাৎ e⁻ˣ দ্বারা গুণ করলে) প্রদত্ত অন্তরক সমীকরণটি পাওয়া যায়। সুতরাং y = (x² + c)e⁻ˣ এর সাধারণ সমাধান।"
+      },
+      {
+       "math": "দ্বিতীয় অংশ: y(−1) = e + 3 হলে, e + 3 = ((−1)<sup>2</sup> + c)e<sup>−(−1)</sup>",
+       "why": "নির্দিষ্ট সমাধান বের করার জন্য সাধারণ সমাধানে x = −1 এবং y = e + 3 বসানো হলো।"
+      },
+      {
+       "math": "e + 3 = (1 + c)e &nbsp;⇒&nbsp; e + 3 = e + ce &nbsp;⇒&nbsp; ce = 3 &nbsp;⇒&nbsp; c = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">e</span></span>",
+       "why": "সমীকরণটি সমাধান করে অবাধ ধ্রুবক 'c' এর নির্দিষ্ট মান 3/e নির্ণয় করা হলো।"
+      },
+      {
+       "math": "y = (x<sup>2</sup> + <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">e</span></span>)e<sup>−x</sup>",
+       "why": "সাধারণ সমাধানে c = 3/e বসিয়ে নির্ণেয় নির্দিষ্ট সমাধান (Particular Solution) পাওয়া গেল।"
+      }
+     ]
+    },
+    {
+     "label": "সমস্যা-২৭",
+     "title": "সমস্যা-২৭: যে অন্তরক সমীকরণের সমাধান v = <span class=\"frac\"><span class=\"top\">A</span><span class=\"bot\">r</span></span> + B তা নির্ণয় কর যেখানে A এবং B ইচ্ছামূলক ধ্রুবক।",
+     "steps": [
+      {
+       "math": "v = <span class=\"frac\"><span class=\"top\">A</span><span class=\"bot\">r</span></span> + B &nbsp;&nbsp;··· (1)",
+       "why": "প্রদত্ত সমীকরণ। এখানে দুটি ইচ্ছামূলক ধ্রুবক A ও B আছে এবং স্বাধীন চলক হলো r। তাই r এর সাপেক্ষে দুইবার অন্তরীকরণ করতে হবে।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dr</span></span> = −<span class=\"frac\"><span class=\"top\">A</span><span class=\"bot\">r<sup>2</sup></span></span>",
+       "why": "(1) নং কে r এর সাপেক্ষে প্রথমবার অন্তরীকরণ করা হলো। A/r অর্থাৎ A·r⁻¹ এর অন্তরজ −A·r⁻² = −A/r² এবং ধ্রুবক B এর অন্তরজ 0।"
+      },
+      {
+       "math": "r<sup>2</sup> <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dr</span></span> = −A &nbsp;&nbsp;··· (2)",
+       "why": "ডানপাশে ধ্রুবক (−A) একা রাখার জন্য উভয় পক্ষকে r² দ্বারা গুণ করা হলো।"
+      },
+      {
+       "math": "r<sup>2</sup> <span class=\"frac\"><span class=\"top\">d<sup>2</sup>v</span><span class=\"bot\">dr<sup>2</sup></span></span> + 2r <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dr</span></span> = 0",
+       "why": "(2) নং কে r এর সাপেক্ষে দ্বিতীয়বার অন্তরীকরণ করা হলো। বামপক্ষে গুণের সূত্র: r²·(d²v/dr²) + (dv/dr)·2r এবং ডানপক্ষে ধ্রুবক −A এর অন্তরজ 0।"
+      },
+      {
+       "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>v</span><span class=\"bot\">dr<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"top\">2</span><span class=\"bot\">r</span></span> <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dr</span></span> = 0",
+       "why": "উভয় পক্ষকে r² দ্বারা ভাগ করে সরল করলে নির্ণেয় অন্তরক সমীকরণটি পাওয়া যায়।"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
