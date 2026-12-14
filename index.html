@@ -25,6 +25,7 @@ h1{font-size:1.35rem;margin:4px 0 2px}
 .row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.8rem;display:grid;place-items:center;font-weight:600}
 .m{font-size:calc(1.1rem * var(--mz,1));font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;min-width:0;padding:4px 0;display:block}
+.m.txt{white-space:normal;line-height:1.7}
 .chev{color:var(--mute);transition:transform .2s;font-size:1.2rem}
 .step.open .chev{transform:rotate(90deg)}
 .why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:calc(.95rem * var(--wz,1));border-top:1px dashed var(--line)}
@@ -59,6 +60,14 @@ sub{font-size:0.72em;line-height:0}
 .zoom .zg span{padding:0 4px}
 .zoom .zb{border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;padding:3px 10px;cursor:pointer;border-radius:6px}
 .zoom .zb:active{background:var(--accbg)}
+
+.intro{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.intro h3{font-size:.95rem;margin:10px 0 4px;color:var(--acc)}
+.intro h3:first-child{margin-top:0}
+.intro p,.intro ol{margin:0;font-size:calc(.95rem * var(--wz,1))}
+.intro ol{padding-left:20px}
+.intro .hint{margin-top:10px;color:var(--mute);font-size:calc(.88rem * var(--wz,1))}
+.src{font-family:"Hind Siliguri",system-ui,sans-serif;font-size:.7em;color:var(--mute);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -108,11 +117,19 @@ function loadSel(){try{return JSON.parse(localStorage.getItem("mathsteps_sel"))|
 function renderProblem(p){
   out.innerHTML="";
   out.appendChild(mk("div","title",p.title));
+  renderIntro(p);
+  var lab={};
+  p.steps.forEach(function(s,i){var r=s.math.match(/··· \((\d+)\)/);if(r)lab[r[1]]=i});
   p.steps.forEach(function(s,i){
     var box=mk("div","step"),b=mk("button","row");
     b.setAttribute("aria-expanded","false");
     b.appendChild(mk("span","n",String(i+1)));
-    b.appendChild(mk("span","m",s.math));
+    var bn=(s.math.replace(/<[^>]*>/g,"").match(/[\u0980-\u09FF]/g)||[]).length;
+    var refs=[],mm,re=/\((\d+)\)\s*(?:এ|থেকে|এর|নং)/g;
+    while((mm=re.exec(s.why))){if(lab[mm[1]]!=null&&lab[mm[1]]<i&&refs.indexOf(mm[1])<0)refs.push(mm[1])}
+    var mh=s.math;
+    if(refs.length)mh+='<br><span class="src">↩ '+refs.map(function(n){return"ধাপ "+(lab[n]+1)+" এর ("+n+") নং সমীকরণ"}).join(" ও ")+' থেকে</span>';
+    b.appendChild(mk("span",bn>=14?"m txt":"m",mh));
     b.appendChild(mk("span","chev","›"));
     var w=mk("div","why");
     w.appendChild(mk("b",null,"ব্যাখ্যা: "));
@@ -126,6 +143,21 @@ function renderProblem(p){
   renderSummary(p);
 }
 
+function renderIntro(p){
+  if(!p.simple)return;
+  var c=mk("div","intro");
+  c.appendChild(tx("h3",null,"সহজ ব্যাখ্যা"));
+  c.appendChild(tx("p",null,p.simple));
+  var st=p.summary&&p.summary.steps;
+  if(st&&st.length){
+    c.appendChild(tx("h3",null,"ধাপগুলো"));
+    var ol=document.createElement("ol");
+    st.forEach(function(s){ol.appendChild(tx("li",null,s))});
+    c.appendChild(ol);
+  }
+  c.appendChild(tx("p","hint","না বুঝলে একটু সামনে ব্যাখ্যা দেখি: নিচের যেকোনো লাইনে ট্যাপ করলে সেই ধাপের ব্যাখ্যা খুলবে।"));
+  out.appendChild(c);
+}
 function tx(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e}
 function renderSummary(p){
   var m=p.summary;if(!m)return;
