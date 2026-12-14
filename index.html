@@ -152,9 +152,6 @@ function renderProblem(p){
       });
     });
   }
-  if(p.summary){
-    info("sm","স","সারসংক্ষেপ",function(w){fillSummary(w,p.summary)});
-  }
   p.steps.forEach(function(s,i){
     var box=mk("div","step"),b=mk("button","row");
     b.setAttribute("aria-expanded","false");
@@ -170,6 +167,9 @@ function renderProblem(p){
     };
     box.appendChild(b);box.appendChild(w);out.appendChild(box);
   });
+  if(p.summary){
+    info("sm","স","সারসংক্ষেপ",function(w){fillSummary(w,p.summary)});
+  }
 }
 
 function pickProblem(i){
