@@ -1519,28 +1519,60 @@
           "title": "৬.১ সূচকীয় বৃদ্ধি ও হ্রাস: dx/dt = kx এর সমাধান",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx",
-              "why": "জনসংখ্যা পরিবর্তনের হার জনসংখ্যার সমানুপাতিক, তাই সমানুপাতিক ধ্রুবক k বসানো হলো। বৃদ্ধির ক্ষেত্রে k > 0, হ্রাসের ক্ষেত্রে k < 0। [বেসিক-১: সমানুপাতিক ও হার]"
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> ∝ x",
+              "why": "জনসংখ্যা (বা পরিমাণ) x বদলানোর হার, অর্থাৎ dx/dt, x এর সমানুপাতিক। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = k dt",
-              "why": "চলক পৃথক করা হলো: x একদিকে, t অন্যদিকে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx",
+              "why": "সমানুপাতিক ধ্রুবক k বসিয়ে সমান চিহ্ন করা হলো। বৃদ্ধিতে k > 0, ক্ষয়ে k < 0।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = k dt",
+              "why": "x এক পাশে, t অন্য পাশে আনা হলো, একে চলক পৃথকীকরণ বলে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+            },
+            {
+              "math": "⇒ ∫<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = k∫dt",
+              "why": "দুই পাশে সমাকলন চিহ্ন বসানো হলো।"
             },
             {
               "math": "ln x = kt + ln c",
-              "why": "উভয় পক্ষ সমাকলন করা হলো। ধ্রুবককে ln c আকারে লিখলে পরে সূচক সরল হয়। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "why": "দুই পাশ সমাকলন করা হলো। ∫dx/x = ln x এবং ∫k dt = kt। ধ্রুবককে ln c আকারে লিখলে পরের ধাপ সহজ হয়। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "x = ce<sup>kt</sup> ··· (1)",
-              "why": "ln সরিয়ে দিলে সাধারণ সমাধান পাওয়া যায়। [বেসিক-২: চলক পৃথক ও সমাকলন] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln x − ln c = kt",
+              "why": "ln c কে বাম পাশে এনে বিয়োগ করা হলো।"
             },
             {
-              "math": "m = ce<sup>kt<sub>0</sub></sup> ⇒ c = me<sup>−kt<sub>0</sub></sup>",
-              "why": "t = t₀ সময়ে x = m শর্ত বসিয়ে c নির্ণয় করা হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ ln(x/c) = kt",
+              "why": "ln a − ln b = ln(a/b)। [বেসিক-৪: ln ও e এর নিয়ম]"
             },
             {
-              "math": "x = me<sup>k(t − t<sub>0</sub>)</sup>",
-              "why": "c এর মান (1)-এ বসালে dx/dt = kx, x(t₀) = m এর মডেল সমাধান পাওয়া যায়।"
+              "math": "⇒ x/c = e<sup>kt</sup>",
+              "why": "ln এর উল্টো e। ln A = B হলে A = e^B। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ x = ce<sup>kt</sup>&nbsp;&nbsp;··· (1)",
+              "why": "c দিয়ে গুণ করে সাধারণ সমাধান পাওয়া গেল।"
+            },
+            {
+              "math": "শর্ত: t = t<sub>0</sub>, x = m",
+              "why": "শুরুর শর্ত দেওয়া থাকলে ধ্রুবক c বের করা যায়। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "⇒ m = ce<sup>kt<sub>0</sub></sup>",
+              "why": "(1) এ t = t₀ আর x = m বসানো হলো।"
+            },
+            {
+              "math": "⇒ c = me<sup>−kt<sub>0</sub></sup>",
+              "why": "দুই পাশ e^(kt₀) দিয়ে ভাগ করা হলো।"
+            },
+            {
+              "math": "⇒ x = me<sup>−kt<sub>0</sub></sup>e<sup>kt</sup>",
+              "why": "c এর মান (1) এ বসানো হলো।"
+            },
+            {
+              "math": "⇒ x = me<sup>k(t − t<sub>0</sub>)</sup>",
+              "why": "e^a · e^b = e^(a+b), তাই ঘাত দুটি যোগ হয়ে k(t − t₀) হলো। এটাই এই ধরনের সব অঙ্কের মডেল সমাধান।"
             }
           ],
           "summary": {
@@ -1578,36 +1610,148 @@
           "title": "সমস্যা-১: তেজস্ক্রিয় কণার ক্ষয়ের হার কণা সংখ্যার সমানুপাতিক। ১৫০০ বছর পর কণার অর্ধেক লোপ পায়। ৪৫০০ বছর পর আদি পরিমাণের শতকরা কত অংশ থাকবে? কত বছর পর এক দশমাংশ থাকবে? [NUH-2011]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> ∝ x ⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = −Kx, K > 0",
-              "why": "t সময়ে তেজস্ক্রিয় পদার্থের পরিমাণ x। ক্ষয় হচ্ছে বলে ঋণাত্মক চিহ্ন বসেছে। [বেসিক-১: সমানুপাতিক ও হার]"
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> ∝ x",
+              "why": "t সময়ে তেজস্ক্রিয় পদার্থের পরিমাণ x। ক্ষয়ের হার x এর সমানুপাতিক। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = −K dt ··· (1)",
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = −Kx, K > 0",
+              "why": "ক্ষয় হচ্ছে, অর্থাৎ x কমছে, তাই ঋণাত্মক চিহ্ন বসেছে।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = −K dt&nbsp;&nbsp;··· (1)",
               "why": "চলক পৃথক করা হলো। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "ln x = −Kt + ln c ⇒ x = ce<sup>−Kt</sup> ··· (2)",
-              "why": "সমাকলন করে ln সরানো হলো। [বেসিক-২: চলক পৃথক ও সমাকলন] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ∫<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = −K∫dt",
+              "why": "দুই পাশে সমাকলন।"
             },
             {
-              "math": "t = 0, x = x<sub>0</sub> ⇒ c = x<sub>0</sub>",
-              "why": "প্রাথমিক পরিমাণ x₀ বসিয়ে c নির্ণয়। (বইয়ে ভুলবশত c = y₀ ছাপা আছে।) ফলে x = x₀e<sup>−Kt</sup> ··· (3)। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln x = −Kt + ln c",
+              "why": "∫dx/x = ln x এবং ∫(−K)dt = −Kt।"
             },
             {
-              "math": "t = 1500, x = <span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">2</span></span> ⇒ e<sup>−1500K</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span>",
-              "why": "(3)-এ শর্ত বসানো হলো। (এই ধাপ থেকে বইয়ের পাতা স্ক্যানে ছিল না, বাকি অংশ নিজে সম্পূর্ণ করা হয়েছে।) [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ ln x − ln c = −Kt",
+              "why": "ln c বাম পাশে এনে বিয়োগ।"
             },
             {
-              "math": "t = 4500: x = x<sub>0</sub>(e<sup>−1500K</sup>)<sup>3</sup> = <span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">8</span></span>",
-              "why": "4500 = 3 × 1500, তাই e^(−4500K) = (1/2)³ = 1/8। অর্থাৎ আদি পরিমাণের 12.5% থাকবে। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ ln(x/c) = −Kt",
+              "why": "ln a − ln b = ln(a/b)। [বেসিক-৪: ln ও e এর নিয়ম]"
             },
             {
-              "math": "x = <span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">10</span></span> ⇒ e<sup>−Kt</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">10</span></span> ⇒ t = 1500 <span class=\"frac\"><span class=\"top\">ln 10</span><span class=\"bot\">ln 2</span></span>",
-              "why": "K = ln2/1500 বসিয়ে t বের করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ x/c = e<sup>−Kt</sup>",
+              "why": "ln এর উল্টো e।"
             },
             {
-              "math": "t ≈ 4983 বছর",
-              "why": "ln10/ln2 ≈ 3.32 হওয়ায় 1500 × 3.32 ≈ 4983 বছর। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ x = ce<sup>−Kt</sup>&nbsp;&nbsp;··· (2)",
+              "why": "সাধারণ সমাধান।"
+            },
+            {
+              "math": "শর্ত: t = 0, x = x<sub>0</sub>",
+              "why": "শুরুতে পরিমাণ x₀ ছিল, এটা দিয়ে c বের করব। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "⇒ x<sub>0</sub> = ce<sup>−K·0</sup>",
+              "why": "(2) এ t = 0 ও x = x₀ বসানো হলো।"
+            },
+            {
+              "math": "⇒ x<sub>0</sub> = c·1",
+              "why": "e⁰ = 1। (বইয়ে ভুলবশত c = y₀ ছাপা আছে।)"
+            },
+            {
+              "math": "⇒ c = x<sub>0</sub>",
+              "why": "c এর মান পাওয়া গেল।"
+            },
+            {
+              "math": "x = x<sub>0</sub>e<sup>−Kt</sup>&nbsp;&nbsp;··· (3)",
+              "why": "c এর মান (2) এ বসিয়ে বিশেষ সমাধান।"
+            },
+            {
+              "math": "শর্ত: t = 1500, x = x<sub>0</sub>/2",
+              "why": "1500 বছরে অর্ধেক লোপ পায়, মানে অর্ধেক থাকে। (এই ধাপ থেকে বইয়ের পাতা স্ক্যানে ছিল না, নিজে সম্পূর্ণ করা হয়েছে।) [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">2</span></span> = x<sub>0</sub>e<sup>−1500K</sup>",
+              "why": "(3) এ শর্ত বসানো হলো।"
+            },
+            {
+              "math": "⇒ e<sup>−1500K</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span>&nbsp;&nbsp;··· (4)",
+              "why": "দুই পাশ x₀ দিয়ে ভাগ, x₀ কেটে গেল।"
+            },
+            {
+              "math": "প্রশ্ন ১: t = 4500 এ x = ?",
+              "why": "4500 বছর পরে কত অংশ থাকে বের করতে হবে।"
+            },
+            {
+              "math": "x = x<sub>0</sub>e<sup>−4500K</sup>",
+              "why": "(3) এ t = 4500 বসানো হলো।"
+            },
+            {
+              "math": "= x<sub>0</sub>(e<sup>−1500K</sup>)<sup>3</sup>",
+              "why": "4500 = 3 × 1500, তাই e^(−4500K) = (e^(−1500K))³। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "= x<sub>0</sub>(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span>)<sup>3</sup>",
+              "why": "(4) থেকে e^(−1500K) = 1/2 বসানো হলো।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">8</span></span>",
+              "why": "(1/2)³ = 1/8।"
+            },
+            {
+              "math": "∴ x/x<sub>0</sub> = 1/8 = 12.5%",
+              "why": "আদি পরিমাণের 12.5% থাকবে। (1/8 × 100 = 12.5)"
+            },
+            {
+              "math": "প্রশ্ন ২: কখন x = x<sub>0</sub>/10?",
+              "why": "এখন কত বছর পরে এক দশমাংশ থাকবে তা বের করব।"
+            },
+            {
+              "math": "<span class=\"frac\"><span class=\"top\">x<sub>0</sub></span><span class=\"bot\">10</span></span> = x<sub>0</sub>e<sup>−Kt</sup>",
+              "why": "(3) এ x = x₀/10 বসানো হলো।"
+            },
+            {
+              "math": "⇒ e<sup>−Kt</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">10</span></span>",
+              "why": "x₀ দিয়ে ভাগ।"
+            },
+            {
+              "math": "⇒ −Kt = ln<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">10</span></span> = −ln 10",
+              "why": "দুই পাশে ln নেওয়া হলো। ln(1/10) = −ln 10। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ Kt = ln 10",
+              "why": "দুই পাশে −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ t = <span class=\"frac\"><span class=\"top\">ln 10</span><span class=\"bot\">K</span></span>",
+              "why": "K দিয়ে ভাগ। এবার K এর মান লাগবে।"
+            },
+            {
+              "math": "(4) থেকে −1500K = ln<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span> = −ln 2",
+              "why": "(4) এর দুই পাশে ln নেওয়া হলো।"
+            },
+            {
+              "math": "⇒ K = <span class=\"frac\"><span class=\"top\">ln 2</span><span class=\"bot\">1500</span></span>",
+              "why": "দুই পাশ −1500 দিয়ে ভাগ।"
+            },
+            {
+              "math": "t = ln 10 ÷ <span class=\"frac\"><span class=\"top\">ln 2</span><span class=\"bot\">1500</span></span>",
+              "why": "K এর মান বসানো হলো।"
+            },
+            {
+              "math": "⇒ t = 1500 <span class=\"frac\"><span class=\"top\">ln 10</span><span class=\"bot\">ln 2</span></span>",
+              "why": "ভগ্নাংশ দিয়ে ভাগ মানে উল্টে গুণ।"
+            },
+            {
+              "math": "= 1500 × <span class=\"frac\"><span class=\"top\">2.3026</span><span class=\"bot\">0.6931</span></span>",
+              "why": "ln 10 ≈ 2.3026 এবং ln 2 ≈ 0.6931।"
+            },
+            {
+              "math": "= 1500 × 3.32",
+              "why": "2.3026 ÷ 0.6931 ≈ 3.32।"
+            },
+            {
+              "math": "≈ 4983 বছর",
+              "why": "1500 × 3.32 ≈ 4983।"
             }
           ],
           "summary": {
@@ -1636,40 +1780,100 @@
           "title": "সমস্যা-৩: জনসংখ্যা বৃদ্ধির হার জনসংখ্যার সমানুপাতিক, dN/dt = KN। জনসংখ্যা তিনগুণ হতে কত সময় লাগবে? অনন্ত সময় পরে জনসংখ্যা কত হবে? (প্রশ্নের পাতা স্ক্যানে ছিল না, সমাধান দেখে লেখা)",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">dt</span></span> = KN ⇒ <span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">N</span></span> = K dt ··· (1)",
-              "why": "চলক পৃথক করা হলো। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+              "math": "<span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">dt</span></span> = KN",
+              "why": "জনসংখ্যা বৃদ্ধির হার জনসংখ্যা N এর সমানুপাতিক, K ধ্রুবক। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "t = 0: N = N<sub>0</sub>; t = T: N = 3N<sub>0</sub>",
-              "why": "প্রাথমিক জনসংখ্যা N₀, তিনগুণ হলে 3N₀। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">N</span></span> = K dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক: N বাম পাশে, t ডান পাশে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3N<sub>0</sub></span><span>N<sub>0</sub></span></span> <span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">N</span></span> = K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span> dt",
-              "why": "(1)-কে সীমা নিয়ে সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "শর্ত: t = 0 তে N = N<sub>0</sub>; t = T তে N = 3N<sub>0</sub>",
+              "why": "শুরুতে জনসংখ্যা N₀। তিনগুণ হলে 3N₀। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "ln 3N<sub>0</sub> − ln N<sub>0</sub> = K(T − 0)",
-              "why": "[ln N] ও [t] এ সীমা বসানো হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3N<sub>0</sub></span><span>N<sub>0</sub></span></span><span class=\"frac\"><span class=\"top\">dN</span><span class=\"bot\">N</span></span> = K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span>dt",
+              "why": "(1) নং কে সীমাসহ সমাকলন। N এর সীমা N₀ থেকে 3N₀, t এর সীমা 0 থেকে T। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">3N<sub>0</sub></span><span class=\"bot\">N<sub>0</sub></span></span> = KT ⇒ KT = ln 3",
-              "why": "N₀ কাটা যায়। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln N]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3N<sub>0</sub></span><span>N<sub>0</sub></span></span> = K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span>",
+              "why": "∫dN/N = ln N আর ∫dt = t।"
             },
             {
-              "math": "T = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">K</span></span> বছর",
-              "why": "তিনগুণ হওয়ার সময়। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln 3N<sub>0</sub> − ln N<sub>0</sub> = K(T − 0)",
+              "why": "সীমা বসানো হলো: ওপরেরটা মাইনাস নিচেরটা।"
             },
             {
-              "math": "ln N = Kt + ln c ⇒ N = ce<sup>Kt</sup> ··· (2)",
-              "why": "দ্বিতীয় অংশ: সাধারণ সমাধান। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">3N<sub>0</sub></span><span class=\"bot\">N<sub>0</sub></span></span> = KT",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
             },
             {
-              "math": "N<sub>0</sub> = ce<sup>0</sup> ⇒ c = N<sub>0</sub> ⇒ N(t) = N<sub>0</sub>e<sup>Kt</sup>",
-              "why": "t = 0 তে N = N₀ বসিয়ে c নির্ণয়। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ ln 3 = KT",
+              "why": "N₀ কেটে গেল।"
             },
             {
-              "math": "lim<sub>t→∞</sub> N(t) = N<sub>0</sub> lim<sub>t→∞</sub> e<sup>Kt</sup> = ∞",
-              "why": "K > 0 হলে t বাড়লে e^(Kt) অসীম হয়, তাই অনন্ত সময় পরে জনসংখ্যা অসীম হবে। [বেসিক-১: সমানুপাতিক ও হার] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ T = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">K</span></span> বছর",
+              "why": "দুই পাশ K দিয়ে ভাগ। এটাই তিনগুণ হওয়ার সময়।"
+            },
+            {
+              "math": "দ্বিতীয় প্রশ্ন: অনন্ত সময় পরে N = ?",
+              "why": "এজন্য আগে সাধারণ সমাধান বের করতে হবে।"
+            },
+            {
+              "math": "ln N = Kt + ln c",
+              "why": "(1) এর দুই পাশে সমাকলন। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+            },
+            {
+              "math": "⇒ ln N − ln c = Kt",
+              "why": "ln c বাম পাশে।"
+            },
+            {
+              "math": "⇒ ln(N/c) = Kt",
+              "why": "ln a − ln b = ln(a/b)।"
+            },
+            {
+              "math": "⇒ N/c = e<sup>Kt</sup>",
+              "why": "ln এর উল্টো e।"
+            },
+            {
+              "math": "⇒ N = ce<sup>Kt</sup>&nbsp;&nbsp;··· (2)",
+              "why": "সাধারণ সমাধান।"
+            },
+            {
+              "math": "শর্ত: t = 0, N = N<sub>0</sub>",
+              "why": "c বের করার জন্য।"
+            },
+            {
+              "math": "⇒ N<sub>0</sub> = ce<sup>K·0</sup>",
+              "why": "(2) এ t = 0, N = N₀ বসানো।"
+            },
+            {
+              "math": "⇒ N<sub>0</sub> = c·1",
+              "why": "e⁰ = 1।"
+            },
+            {
+              "math": "⇒ c = N<sub>0</sub>",
+              "why": "c পাওয়া গেল।"
+            },
+            {
+              "math": "⇒ N(t) = N<sub>0</sub>e<sup>Kt</sup>",
+              "why": "c এর মান (2) এ বসানো হলো।"
+            },
+            {
+              "math": "lim<sub>t→∞</sub> N(t) = lim<sub>t→∞</sub> N<sub>0</sub>e<sup>Kt</sup>",
+              "why": "অনন্ত সময় মানে t → ∞। [বেসিক-৯: t → ∞ এর আচরণ]"
+            },
+            {
+              "math": "= N<sub>0</sub> lim<sub>t→∞</sub> e<sup>Kt</sup>",
+              "why": "N₀ ধ্রুবক, সীমার বাইরে আনা যায়।"
+            },
+            {
+              "math": "= N<sub>0</sub> × ∞",
+              "why": "K > 0 হলে t বাড়লে e^(Kt) অসীম হয়ে যায়।"
+            },
+            {
+              "math": "= ∞",
+              "why": "তাই অনন্ত সময় পরে জনসংখ্যা অসীম হবে।"
             }
           ],
           "summary": {
@@ -1698,36 +1902,76 @@
           "title": "সমস্যা-৪: জীবাণুর বৃদ্ধির হার ঐ সময়ের জীবাণুর সংখ্যার সমানুপাতিক। প্রাথমিক সংখ্যা p এবং এক ঘণ্টা পরে 3p/2 হলে কত সময়ে তিনগুণ হবে?",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = Kx ⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K dt ··· (1)",
-              "why": "t সময়ে জীবাণুর সংখ্যা x, বৃদ্ধি পাচ্ছে বলে K > 0। [বেসিক-১: সমানুপাতিক ও হার]"
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = Kx",
+              "why": "জীবাণুর বৃদ্ধির হার সংখ্যা x এর সমানুপাতিক। বৃদ্ধি পাচ্ছে বলে K > 0। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "t = 0: x = p; t = 1: x = <span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">2</span></span>",
-              "why": "প্রদত্ত শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক করা হলো। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3p/2</span><span>p</span></span> <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>1</span><span>0</span></span> dt",
-              "why": "(1)-কে সীমা নিয়ে সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "প্রথম শর্ত: t = 0 তে x = p; t = 1 তে x = 3p/2",
+              "why": "প্রথমে K বের করব। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">2</span></span> − ln p = K(1 − 0)",
-              "why": "সীমা বসানো হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span><span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">2</span></span></span><span>p</span></span><span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>1</span><span>0</span></span>dt",
+              "why": "(1) কে সীমাসহ সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "K = ln <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">2</span></span> ··· (2)",
-              "why": "p কেটে গেছে, K পাওয়া গেল। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln x]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span><span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">2</span></span></span><span>p</span></span> = K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>1</span><span>0</span></span>",
+              "why": "∫dx/x = ln x, ∫dt = t।"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3p</span><span>p</span></span> <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span> dt",
-              "why": "এবার t = T তে x = 3p শর্ত নিয়ে সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">2</span></span> − ln p = K(1 − 0)",
+              "why": "সীমা বসানো হলো।"
             },
             {
-              "math": "ln 3p − ln p = KT ⇒ KT = ln 3",
-              "why": "সীমা বসিয়ে সরল। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">3p/2</span><span class=\"bot\">p</span></span> = K",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
             },
             {
-              "math": "T = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln(3/2)</span></span> ≈ 2.71 ঘণ্টা",
-              "why": "(2) থেকে K এর মান বসানো হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ K = ln<span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">2</span></span>&nbsp;&nbsp;··· (2)",
+              "why": "p কেটে গেছে।"
+            },
+            {
+              "math": "দ্বিতীয় শর্ত: t = 0 তে x = p; t = T তে x = 3p",
+              "why": "এবার তিনগুণ হওয়ার সময় T বের করব।"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3p</span><span>p</span></span><span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span>dt",
+              "why": "আবার সীমাসহ সমাকলন।"
+            },
+            {
+              "math": "⇒ [ln x]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3p</span><span>p</span></span> = K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T</span><span>0</span></span>",
+              "why": "একই সমাকলন।"
+            },
+            {
+              "math": "⇒ ln 3p − ln p = K(T − 0)",
+              "why": "সীমা বসানো হলো।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">3p</span><span class=\"bot\">p</span></span> = KT",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ ln 3 = KT",
+              "why": "p কেটে গেল।"
+            },
+            {
+              "math": "⇒ T = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">K</span></span>",
+              "why": "K দিয়ে ভাগ।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln(3/2)</span></span>",
+              "why": "(2) থেকে K = ln(3/2) বসানো হলো।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">1.0986</span><span class=\"bot\">0.4055</span></span>",
+              "why": "ln 3 ≈ 1.0986 এবং ln(1.5) ≈ 0.4055।"
+            },
+            {
+              "math": "≈ 2.71 ঘণ্টা",
+              "why": "1.0986 ÷ 0.4055 ≈ 2.71।"
             }
           ],
           "summary": {
@@ -1756,40 +2000,84 @@
           "title": "সমস্যা-৫: জীবাণুর বৃদ্ধির হার ঐ সময়ের সংখ্যার সমানুপাতিক। ৩ ঘণ্টা পরে সংখ্যা 400 এবং ১০ ঘণ্টা পরে 2000 হলে প্রাথমিক সংখ্যা কত ছিল? [NUH(NM)-2006, BSc(Pass)-2011, 2014, 2023]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = Kx ⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K dt ··· (1)",
-              "why": "K ধ্রুবক।"
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = Kx",
+              "why": "বৃদ্ধির হার সংখ্যার সমানুপাতিক, K ধ্রুবক। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "t = 3: x = 400; t = 10: x = 2000",
-              "why": "প্রদত্ত দুটি শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>2000</span><span>400</span></span> <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>3</span></span> dt",
-              "why": "(1)-কে দুই সীমার মধ্যে সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "শর্ত: t = 3 তে x = 400; t = 10 তে x = 2000",
+              "why": "দুটি শর্তই t = 0 এর পরের সময়ের, তাই আগে এই দুটি দিয়ে K বের করব। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "ln 2000 − ln 400 = K(10 − 3)",
-              "why": "সীমা বসানো হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>2000</span><span>400</span></span><span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>3</span></span>dt",
+              "why": "x এর সীমা 400 থেকে 2000, t এর সীমা 3 থেকে 10।"
             },
             {
-              "math": "7K = ln <span class=\"frac\"><span class=\"top\">2000</span><span class=\"bot\">400</span></span> = ln 5 ··· (2)",
-              "why": "K এর মান পাওয়ার প্রথম ধাপ। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln x]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>2000</span><span>400</span></span> = K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>3</span></span>",
+              "why": "সমাকলন।"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>400</span><span>n</span></span> <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3</span><span>0</span></span> dt",
-              "why": "ধরি প্রাথমিক সংখ্যা (t = 0) n। t = 0 থেকে t = 3 এ সংখ্যা n থেকে 400 হয়েছে। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ ln 2000 − ln 400 = K(10 − 3)",
+              "why": "সীমা বসানো।"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">400</span><span class=\"bot\">n</span></span> = 3K ⇒ n = 400e<sup>−3K</sup>",
-              "why": "সীমা বসিয়ে n এর রাশি পাওয়া গেল। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">2000</span><span class=\"bot\">400</span></span> = 7K",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
             },
             {
-              "math": "n = 400(e<sup>ln 5</sup>)<sup>−3/7</sup> = <span class=\"frac\"><span class=\"top\">400</span><span class=\"bot\">5<sup>3/7</sup></span></span>",
-              "why": "(2) থেকে K = (ln5)/7, তাই e^(−3K) = 5^(−3/7)। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ ln 5 = 7K",
+              "why": "2000 ÷ 400 = 5।"
             },
             {
-              "math": "5<sup>3/7</sup> ≈ 2 ⇒ n ≈ 200",
-              "why": "5^(3/7) ≈ 1.99 ≈ 2, তাই প্রাথমিক সংখ্যা প্রায় 200 ছিল। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ K = <span class=\"frac\"><span class=\"top\">ln 5</span><span class=\"bot\">7</span></span>&nbsp;&nbsp;··· (2)",
+              "why": "7 দিয়ে ভাগ।"
+            },
+            {
+              "math": "এবার প্রাথমিক সংখ্যা n ধরি: t = 0 তে x = n; t = 3 তে x = 400",
+              "why": "প্রশ্নে t = 0 এর সংখ্যা চাওয়া হয়েছে। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>400</span><span>n</span></span><span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3</span><span>0</span></span>dt",
+              "why": "(1) এর সমাকলন, x: n → 400, t: 0 → 3।"
+            },
+            {
+              "math": "⇒ ln 400 − ln n = K(3 − 0)",
+              "why": "সীমা বসানো।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">400</span><span class=\"bot\">n</span></span> = 3K",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">400</span><span class=\"bot\">n</span></span> = e<sup>3K</sup>",
+              "why": "ln এর উল্টো e।"
+            },
+            {
+              "math": "⇒ n = 400e<sup>−3K</sup>",
+              "why": "আড়াআড়ি গুণ করে n একা।"
+            },
+            {
+              "math": "= 400e<sup>−(3/7) ln 5</sup>",
+              "why": "(2) থেকে K = ln5/7, তাই 3K = (3/7)ln 5।"
+            },
+            {
+              "math": "= 400·5<sup>−3/7</sup>",
+              "why": "e^(ln a) = a এবং ln এর ঘাত বাইরে। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">400</span><span class=\"bot\">5<sup>3/7</sup></span></span>",
+              "why": "ঋণাত্মক ঘাত মানে হরে যাওয়া।"
+            },
+            {
+              "math": "5<sup>3/7</sup> ≈ 1.99 ≈ 2",
+              "why": "ক্যালকুলেটরে 5 এর 3/7 ঘাত ≈ 1.99।"
+            },
+            {
+              "math": "⇒ n ≈ 400/2 = 200",
+              "why": "প্রাথমিক সংখ্যা প্রায় 200 ছিল।"
             }
           ],
           "summary": {
@@ -1818,32 +2106,104 @@
           "title": "সমস্যা-৬: কোনো দেশের জনসংখ্যার বৃদ্ধির হার জনসংখ্যার সমানুপাতিক এবং ৩০ বছরে জনসংখ্যা দ্বিগুণ হলে কত বছরে তিনগুণ হবে? [NUH-11, 14, 16, 18, 20, 22, BSc(Pass)-07, 20, 23, DUHAC-21]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx ⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = k dt",
-              "why": "t সময়ে জনসংখ্যা x।"
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx",
+              "why": "জনসংখ্যা x এর বৃদ্ধির হার x এর সমানুপাতিক। [বেসিক-১: সমানুপাতিক ও হার]"
             },
             {
-              "math": "ln x = kt + ln c ⇒ x = ce<sup>kt</sup> ··· (1)",
-              "why": "সমাকলন করে সাধারণ সমাধান। [বেসিক-২: চলক পৃথক ও সমাকলন] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = k dt",
+              "why": "চলক পৃথক। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "t = 0, x = n ⇒ c = n, x = ne<sup>kt</sup> ··· (2)",
+              "math": "ln x = kt + ln c",
+              "why": "দুই পাশ সমাকলন করা হলো। ∫dx/x = ln x এবং ∫k dt = kt। ধ্রুবককে ln c আকারে লিখলে পরের ধাপ সহজ হয়। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+            },
+            {
+              "math": "⇒ ln x − ln c = kt",
+              "why": "ln c কে বাম পাশে এনে বিয়োগ করা হলো।"
+            },
+            {
+              "math": "⇒ ln(x/c) = kt",
+              "why": "ln a − ln b = ln(a/b)। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ x/c = e<sup>kt</sup>",
+              "why": "ln এর উল্টো e। ln A = B হলে A = e^B। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ x = ce<sup>kt</sup>&nbsp;&nbsp;··· (1)",
+              "why": "c দিয়ে গুণ করে সাধারণ সমাধান পাওয়া গেল।"
+            },
+            {
+              "math": "শর্ত: t = 0 তে x = n",
               "why": "প্রাথমিক জনসংখ্যা n। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "t = 30, x = 2n: 2n = ne<sup>30k</sup> ⇒ 30k = ln 2 ··· (3)",
-              "why": "দ্বিগুণ হওয়ার শর্ত। n কেটে গেছে। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ n = ce<sup>k·0</sup>",
+              "why": "(1) এ বসানো।"
             },
             {
-              "math": "t = T, x = 3n: 3n = ne<sup>kT</sup> ⇒ kT = ln 3 ··· (4)",
-              "why": "তিনগুণ হওয়ার শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ n = c·1",
+              "why": "e⁰ = 1।"
             },
             {
-              "math": "(4) ÷ (3): <span class=\"frac\"><span class=\"top\">T</span><span class=\"bot\">30</span></span> = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln 2</span></span>",
-              "why": "k বাদ দেওয়ার জন্য ভাগ করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ c = n",
+              "why": "c পাওয়া গেল।"
             },
             {
-              "math": "T = 30 <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln 2</span></span> ≈ 48 বছর",
-              "why": "ln3/ln2 ≈ 1.585 হওয়ায় T ≈ 47.5 ≈ 48 বছর। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "x = ne<sup>kt</sup>&nbsp;&nbsp;··· (2)",
+              "why": "c এর মান বসিয়ে।"
+            },
+            {
+              "math": "শর্ত ১: t = 30 তে x = 2n",
+              "why": "30 বছরে দ্বিগুণ।"
+            },
+            {
+              "math": "⇒ 2n = ne<sup>30k</sup>",
+              "why": "(2) এ বসানো।"
+            },
+            {
+              "math": "⇒ 2 = e<sup>30k</sup>",
+              "why": "n দিয়ে ভাগ।"
+            },
+            {
+              "math": "⇒ 30k = ln 2&nbsp;&nbsp;··· (3)",
+              "why": "ln নেওয়া হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "শর্ত ২: t = T তে x = 3n",
+              "why": "তিনগুণ হওয়ার সময় T।"
+            },
+            {
+              "math": "⇒ 3n = ne<sup>kT</sup>",
+              "why": "(2) এ বসানো।"
+            },
+            {
+              "math": "⇒ 3 = e<sup>kT</sup>",
+              "why": "n দিয়ে ভাগ।"
+            },
+            {
+              "math": "⇒ kT = ln 3&nbsp;&nbsp;··· (4)",
+              "why": "ln নেওয়া হলো।"
+            },
+            {
+              "math": "(4) ÷ (3): <span class=\"frac\"><span class=\"top\">kT</span><span class=\"bot\">30k</span></span> = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln 2</span></span>",
+              "why": "k বাদ দেওয়ার জন্য ভাগ।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">T</span><span class=\"bot\">30</span></span> = <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln 2</span></span>",
+              "why": "k কেটে গেল।"
+            },
+            {
+              "math": "⇒ T = 30 <span class=\"frac\"><span class=\"top\">ln 3</span><span class=\"bot\">ln 2</span></span>",
+              "why": "30 দিয়ে গুণ।"
+            },
+            {
+              "math": "= 30 × 1.585",
+              "why": "ln 3 ÷ ln 2 ≈ 1.585।"
+            },
+            {
+              "math": "≈ 47.5 ≈ 48 বছর",
+              "why": "30 × 1.585 = 47.55।"
             }
           ],
           "summary": {
@@ -1873,39 +2233,79 @@
           "steps": [
             {
               "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −K(T − 290), K > 0",
-              "why": "নিউটনের শীতলীকরণ সূত্র: তাপমাত্রা হ্রাসের হার বস্তু ও বাতাসের তাপমাত্রার পার্থক্যের সমানুপাতিক। [বেসিক-১: সমানুপাতিক ও হার] [বেসিক-৫: নিউটনের শীতলীকরণ]"
+              "why": "নিউটনের শীতলীকরণ সূত্র: তাপমাত্রা কমার হার বস্তু আর পরিবেশের তাপমাত্রার পার্থক্যের সমানুপাতিক। ক্রমে ঠান্ডা হচ্ছে বলে ঋণাত্মক। [বেসিক-৫: নিউটনের শীতলীকরণ]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K dt ··· (1)",
-              "why": "চলক পৃথক করা হলো। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক: T আর t আলাদা পাশে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "t = 0: T = 370; t = 10: T = 330",
-              "why": "প্রদত্ত শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "শর্ত: t = 0 তে T = 370; t = 10 তে T = 330",
+              "why": "প্রদত্ত তথ্য। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>330</span><span>370</span></span> <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span> dt",
-              "why": "(1)-কে সীমা নিয়ে সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>330</span><span>370</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span>dt",
+              "why": "(1) এ সীমা বসিয়ে সমাকলন।"
             },
             {
-              "math": "ln 40 − ln 80 = −10K",
-              "why": "330 − 290 = 40 এবং 370 − 290 = 80। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln(T − 290)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>330</span><span>370</span></span> = −K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span>",
+              "why": "∫dT/(T−θ) = ln(T−θ) এবং ∫dt = t।"
             },
             {
-              "math": "10K = ln 2 ··· (2)",
-              "why": "ln80 − ln40 = ln2। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln(330 − 290) − ln(370 − 290) = −K(10 − 0)",
+              "why": "সীমা বসানো: ওপরের মান − নিচের মান।"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T<sub>1</sub></span><span>370</span></span> <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>40</span><span>0</span></span> dt",
-              "why": "৪০ মিনিট পরে তাপমাত্রা T₁ ধরে সমাকলন।"
+              "math": "⇒ ln 40 − ln 80 = −10K",
+              "why": "330 − 290 = 40 এবং 370 − 290 = 80।"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">T<sub>1</sub> − 290</span><span class=\"bot\">80</span></span> = −4(10K) = −4 ln 2 = ln <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2<sup>4</sup></span></span>",
-              "why": "40K = 4(10K) এবং (2) থেকে 10K = ln2। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln 80 − ln 40 = 10K",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
             },
             {
-              "math": "T<sub>1</sub> − 290 = <span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">16</span></span> = 5 ⇒ T<sub>1</sub> = 295°C",
-              "why": "(T₁−290)/80 = 1/16।"
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">40</span></span> = 10K",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ 10K = ln 2&nbsp;&nbsp;··· (2)",
+              "why": "80/40 = 2।"
+            },
+            {
+              "math": "এবার t = 0 তে T = 370; t = 40 তে T = T<sub>1</sub>",
+              "why": "40 মিনিট পর তাপমাত্রা T₁ ধরা হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T<sub>1</sub></span><span>370</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 290</span></span> = −K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>40</span><span>0</span></span>dt",
+              "why": "(1) এ নতুন সীমা বসিয়ে সমাকলন।"
+            },
+            {
+              "math": "⇒ ln(T<sub>1</sub> − 290) − ln 80 = −K·40",
+              "why": "সীমা বসানো (370 − 290 = 80)।"
+            },
+            {
+              "math": "40K = 4 × (10K) = 4 ln 2",
+              "why": "40 = 4 × 10, আর (2) থেকে 10K = ln 2।"
+            },
+            {
+              "math": "⇒ ln(T<sub>1</sub> − 290) − ln 80 = −4 ln 2",
+              "why": "এই মান বসানো হলো।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">T<sub>1</sub> − 290</span><span class=\"bot\">80</span></span> = ln<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2<sup>4</sup></span></span>",
+              "why": "বাম পাশে ln a − ln b = ln(a/b)। ডান পাশে −4 ln 2 = ln(2^−4) = ln(1/2^4)। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">T<sub>1</sub> − 290</span><span class=\"bot\">80</span></span> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">16</span></span>",
+              "why": "দুই পাশ থেকে ln বাদ। 2^4 = 16।"
+            },
+            {
+              "math": "⇒ T<sub>1</sub> − 290 = <span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">16</span></span> = 5",
+              "why": "আড়াআড়ি গুণ। 80 ÷ 16 = 5।"
+            },
+            {
+              "math": "⇒ T<sub>1</sub> = 290 + 5 = 295°C",
+              "why": "290 যোগ করে তাপমাত্রা পাওয়া গেল।"
             }
           ],
           "summary": {
@@ -1939,28 +2339,80 @@
           "title": "সমস্যা-৮: বাতাসের তাপমাত্রা 20°C। একটি বস্তুর তাপমাত্রা ১০ মিনিটে 100°C থেকে 60°C হয়। ৪০ মিনিট পর তাপমাত্রা কত? [NUH-2012, 2017, 2021, BSc(Pass)-2024]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −k(T − 20) ⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 20</span></span> = −k dt ··· (1)",
-              "why": "বস্তু ও বাতাসের তাপমাত্রার পার্থক্য T − 20। [বেসিক-৫: নিউটনের শীতলীকরণ]"
+              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −k(T − 20), k > 0",
+              "why": "নিউটনের শীতলীকরণ সূত্র: তাপমাত্রা কমার হার বস্তু আর পরিবেশের তাপমাত্রার পার্থক্যের সমানুপাতিক। ক্রমে ঠান্ডা হচ্ছে বলে ঋণাত্মক। [বেসিক-৫: নিউটনের শীতলীকরণ]"
             },
             {
-              "math": "t = 0: T = 100; t = 10: T = 60",
-              "why": "প্রদত্ত শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 20</span></span> = −k dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক: T আর t আলাদা পাশে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>60</span><span>100</span></span> <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 20</span></span> = −k ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span> dt ⇒ ln 40 − ln 80 = −10k",
-              "why": "সীমা বসানো হলো (60−20 = 40, 100−20 = 80)। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "শর্ত: t = 0 তে T = 100; t = 10 তে T = 60",
+              "why": "প্রদত্ত তথ্য। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "10k = ln 2 ··· (2)",
-              "why": "ln80 − ln40 = ln2। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>60</span><span>100</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 20</span></span> = −k∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span>dt",
+              "why": "(1) এ সীমা বসিয়ে সমাকলন।"
             },
             {
-              "math": "ln(T<sub>1</sub> − 20) − ln 80 = −40k = −4(10k) = −4 ln 2",
-              "why": "৪০ মিনিট পরে তাপমাত্রা T₁। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln(T − 20)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>60</span><span>100</span></span> = −k[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>10</span><span>0</span></span>",
+              "why": "∫dT/(T−θ) = ln(T−θ) এবং ∫dt = t।"
             },
             {
-              "math": "T<sub>1</sub> − 20 = <span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">16</span></span> = 5 ⇒ T<sub>1</sub> = 25°C",
-              "why": "e^(−4 ln2) = 1/16। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ ln(60 − 20) − ln(100 − 20) = −k(10 − 0)",
+              "why": "সীমা বসানো: ওপরের মান − নিচের মান।"
+            },
+            {
+              "math": "⇒ ln 40 − ln 80 = −10k",
+              "why": "60 − 20 = 40 এবং 100 − 20 = 80।"
+            },
+            {
+              "math": "⇒ ln 80 − ln 40 = 10k",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">40</span></span> = 10k",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ 10k = ln 2&nbsp;&nbsp;··· (2)",
+              "why": "80/40 = 2।"
+            },
+            {
+              "math": "এবার t = 0 তে T = 100; t = 40 তে T = T<sub>1</sub>",
+              "why": "40 মিনিট পর তাপমাত্রা T₁ ধরা হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T<sub>1</sub></span><span>100</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 20</span></span> = −k∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>40</span><span>0</span></span>dt",
+              "why": "(1) এ নতুন সীমা বসিয়ে সমাকলন।"
+            },
+            {
+              "math": "⇒ ln(T<sub>1</sub> − 20) − ln 80 = −k·40",
+              "why": "সীমা বসানো (100 − 20 = 80)।"
+            },
+            {
+              "math": "40k = 4 × (10k) = 4 ln 2",
+              "why": "40 = 4 × 10, আর (2) থেকে 10k = ln 2।"
+            },
+            {
+              "math": "⇒ ln(T<sub>1</sub> − 20) − ln 80 = −4 ln 2",
+              "why": "এই মান বসানো হলো।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">T<sub>1</sub> − 20</span><span class=\"bot\">80</span></span> = ln<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2<sup>4</sup></span></span>",
+              "why": "বাম পাশে ln a − ln b = ln(a/b)। ডান পাশে −4 ln 2 = ln(2^−4) = ln(1/2^4)। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">T<sub>1</sub> − 20</span><span class=\"bot\">80</span></span> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">16</span></span>",
+              "why": "দুই পাশ থেকে ln বাদ। 2^4 = 16।"
+            },
+            {
+              "math": "⇒ T<sub>1</sub> − 20 = <span class=\"frac\"><span class=\"top\">80</span><span class=\"bot\">16</span></span> = 5",
+              "why": "আড়াআড়ি গুণ। 80 ÷ 16 = 5।"
+            },
+            {
+              "math": "⇒ T<sub>1</sub> = 20 + 5 = 25°C",
+              "why": "20 যোগ করে তাপমাত্রা পাওয়া গেল।"
             }
           ],
           "summary": {
@@ -1990,32 +2442,92 @@
           "title": "সমস্যা-৯: বাতাসের তাপমাত্রা 300°C। বস্তুটি ১৫ মিনিটে 370°C থেকে 340°C হয়। কখন তাপমাত্রা 310°C হবে? [NUH-2023, BSc(Pass)-2017, 2019, DUHAC-2024]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −K(T − 300) ⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 300</span></span> = −K dt ··· (1)",
-              "why": "পার্থক্য T − 300। [বেসিক-৫: নিউটনের শীতলীকরণ]"
+              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −K(T − 300), K > 0",
+              "why": "নিউটনের শীতলীকরণ সূত্র: তাপমাত্রা কমার হার বস্তু আর পরিবেশের তাপমাত্রার পার্থক্যের সমানুপাতিক। ক্রমে ঠান্ডা হচ্ছে বলে ঋণাত্মক। [বেসিক-৫: নিউটনের শীতলীকরণ]"
             },
             {
-              "math": "t = 0: T = 370; t = 15: T = 340",
-              "why": "প্রদত্ত শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 300</span></span> = −K dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক: T আর t আলাদা পাশে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "ln 40 − ln 70 = −15K",
-              "why": "340 − 300 = 40, 370 − 300 = 70। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "শর্ত: t = 0 তে T = 370; t = 15 তে T = 340",
+              "why": "প্রদত্ত তথ্য। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "15K = ln <span class=\"frac\"><span class=\"top\">7</span><span class=\"bot\">4</span></span> = 0.5596 ··· (2)",
-              "why": "ln70 − ln40 = ln(7/4)। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>340</span><span>370</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 300</span></span> = −K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>15</span><span>0</span></span>dt",
+              "why": "(1) এ সীমা বসিয়ে সমাকলন।"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>310</span><span>370</span></span> <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 300</span></span> = −K ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t<sub>1</sub></span><span>0</span></span> dt",
-              "why": "T = 310 হতে t₁ সময় লাগে ধরে সমাকলন।"
+              "math": "⇒ [ln(T − 300)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>340</span><span>370</span></span> = −K[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>15</span><span>0</span></span>",
+              "why": "∫dT/(T−θ) = ln(T−θ) এবং ∫dt = t।"
             },
             {
-              "math": "ln 10 − ln 70 = −Kt<sub>1</sub> ⇒ Kt<sub>1</sub> = ln 7",
-              "why": "310 − 300 = 10। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln(340 − 300) − ln(370 − 300) = −K(15 − 0)",
+              "why": "সীমা বসানো: ওপরের মান − নিচের মান।"
             },
             {
-              "math": "t<sub>1</sub> = <span class=\"frac\"><span class=\"top\">15 ln 7</span><span class=\"bot\">15K</span></span> = <span class=\"frac\"><span class=\"top\">15 × 1.9459</span><span class=\"bot\">0.5596</span></span> ≈ 52 মিনিট",
-              "why": "লব ও হরে 15 গুণ করে (2) ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln 40 − ln 70 = −15K",
+              "why": "340 − 300 = 40 এবং 370 − 300 = 70।"
+            },
+            {
+              "math": "⇒ ln 70 − ln 40 = 15K",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">70</span><span class=\"bot\">40</span></span> = 15K",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ 15K = ln<span class=\"frac\"><span class=\"top\">7</span><span class=\"bot\">4</span></span> ≈ 0.5596&nbsp;&nbsp;··· (2)",
+              "why": "70 ÷ 40 = 7/4। ln(1.75) ≈ 0.5596।"
+            },
+            {
+              "math": "এবার t = 0 তে T = 370; t = t<sub>1</sub> তে T = 310",
+              "why": "তাপমাত্রা 310°C হতে যে সময় লাগে তাকে t₁ ধরা হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>310</span><span>370</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 300</span></span> = −K∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t<sub>1</sub></span><span>0</span></span>dt",
+              "why": "(1) এ নতুন সীমা বসানো।"
+            },
+            {
+              "math": "⇒ ln(310 − 300) − ln(370 − 300) = −Kt<sub>1</sub>",
+              "why": "সীমা বসানো।"
+            },
+            {
+              "math": "⇒ ln 10 − ln 70 = −Kt<sub>1</sub>",
+              "why": "310 − 300 = 10 এবং 370 − 300 = 70।"
+            },
+            {
+              "math": "⇒ ln 70 − ln 10 = Kt<sub>1</sub>",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">70</span><span class=\"bot\">10</span></span> = Kt<sub>1</sub>",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ Kt<sub>1</sub> = ln 7",
+              "why": "70 ÷ 10 = 7।"
+            },
+            {
+              "math": "⇒ t<sub>1</sub> = <span class=\"frac\"><span class=\"top\">ln 7</span><span class=\"bot\">K</span></span>",
+              "why": "K দিয়ে ভাগ।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">15 ln 7</span><span class=\"bot\">15K</span></span>",
+              "why": "লব ও হরে 15 গুণ করা হলো, যাতে হরে 15K আসে, যার মান (2) থেকে জানা।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">15 × 1.9459</span><span class=\"bot\">0.5596</span></span>",
+              "why": "ln 7 ≈ 1.9459 এবং 15K = 0.5596।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">29.19</span><span class=\"bot\">0.5596</span></span>",
+              "why": "15 × 1.9459 ≈ 29.19।"
+            },
+            {
+              "math": "≈ 52 মিনিট",
+              "why": "29.19 ÷ 0.5596 ≈ 52।"
             }
           ],
           "summary": {
@@ -2049,36 +2561,96 @@
           "title": "সমস্যা-১০: চুলা থেকে পিঠা তোলার সময় তাপমাত্রা 300°F, তিন মিনিট পরে 200°F। কক্ষ তাপমাত্রা 70°F। কখন পিঠার তাপমাত্রা কক্ষ তাপমাত্রার সমান হবে? [NUH-2007, 2014]",
           "steps": [
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −k(T − 70) ⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 70</span></span> = −k dt ··· (1)",
-              "why": "বস্তু ও পরিবেশের তাপমাত্রার পার্থক্য T − 70। [বেসিক-৫: নিউটনের শীতলীকরণ]"
+              "math": "<span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">dt</span></span> = −k(T − 70), k > 0",
+              "why": "নিউটনের শীতলীকরণ সূত্র: তাপমাত্রা কমার হার বস্তু আর পরিবেশের তাপমাত্রার পার্থক্যের সমানুপাতিক। ক্রমে ঠান্ডা হচ্ছে বলে ঋণাত্মক। [বেসিক-৫: নিউটনের শীতলীকরণ]"
             },
             {
-              "math": "t = 0: T = 300; t = 3: T = 200",
-              "why": "প্রদত্ত শর্ত। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 70</span></span> = −k dt&nbsp;&nbsp;··· (1)",
+              "why": "চলক পৃথক: T আর t আলাদা পাশে। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>200</span><span>300</span></span> <span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 70</span></span> = −k ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3</span><span>0</span></span> dt ⇒ ln 130 − ln 230 = −3k",
-              "why": "200 − 70 = 130, 300 − 70 = 230। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "শর্ত: t = 0 তে T = 300; t = 3 তে T = 200",
+              "why": "প্রদত্ত তথ্য। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
             },
             {
-              "math": "k = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">3</span></span> ln <span class=\"frac\"><span class=\"top\">23</span><span class=\"bot\">13</span></span>",
-              "why": "k এর মান। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>200</span><span>300</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 70</span></span> = −k∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3</span><span>0</span></span>dt",
+              "why": "(1) এ সীমা বসিয়ে সমাকলন।"
             },
             {
-              "math": "ln(T<sub>1</sub> − 70) − ln 230 = −t<sub>1</sub>k",
-              "why": "t = 0, T = 300 এবং t = t₁, T = T₁ সীমা নিয়ে (1) সমাকলন। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ [ln(T − 70)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>200</span><span>300</span></span> = −k[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>3</span><span>0</span></span>",
+              "why": "∫dT/(T−θ) = ln(T−θ) এবং ∫dt = t।"
             },
             {
-              "math": "3 ln <span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> = t<sub>1</sub> ln <span class=\"frac\"><span class=\"top\">23</span><span class=\"bot\">13</span></span> ··· (2)",
-              "why": "k এর মান বসিয়ে সাজানো। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ ln(200 − 70) − ln(300 − 70) = −k(3 − 0)",
+              "why": "সীমা বসানো: ওপরের মান − নিচের মান।"
             },
             {
-              "math": "T<sub>1</sub> → 70 ⇒ ln <span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> → ∞ ⇒ t<sub>1</sub> → ∞",
-              "why": "T₁ − 70 শূন্যের কাছে গেলে বাম পক্ষ অসীম হয়, তাই t₁ও অসীম। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ ln 130 − ln 230 = −3k",
+              "why": "200 − 70 = 130 এবং 300 − 70 = 230।"
             },
             {
-              "math": "অনন্ত সময় পরে পিঠার তাপমাত্রা কক্ষ তাপমাত্রায় পৌঁছাবে",
-              "why": "সসীম সময়ে পুরোপুরি 70°F হয় না, ধীরে ধীরে কাছাকাছি যায়।"
+              "math": "⇒ ln 230 − ln 130 = 3k",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">130</span></span> = 3k",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ 3k = ln<span class=\"frac\"><span class=\"top\">23</span><span class=\"bot\">13</span></span>&nbsp;&nbsp;··· (2)",
+              "why": "230 ÷ 130 = 23/13।"
+            },
+            {
+              "math": "⇒ k = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">3</span></span> ln<span class=\"frac\"><span class=\"top\">23</span><span class=\"bot\">13</span></span>",
+              "why": "3 দিয়ে ভাগ।"
+            },
+            {
+              "math": "এবার t = 0 তে T = 300; t = t<sub>1</sub> তে T = T<sub>1</sub>",
+              "why": "কোনো এক সময় t₁ পরে তাপমাত্রা T₁ ধরা হলো। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>T<sub>1</sub></span><span>300</span></span><span class=\"frac\"><span class=\"top\">dT</span><span class=\"bot\">T − 70</span></span> = −k∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t<sub>1</sub></span><span>0</span></span>dt",
+              "why": "(1) এ সীমা বসিয়ে সমাকলন।"
+            },
+            {
+              "math": "⇒ ln(T<sub>1</sub> − 70) − ln 230 = −kt<sub>1</sub>",
+              "why": "সীমা বসানো, 300 − 70 = 230।"
+            },
+            {
+              "math": "⇒ ln 230 − ln(T<sub>1</sub> − 70) = kt<sub>1</sub>",
+              "why": "−1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> = kt<sub>1</sub>",
+              "why": "ln a − ln b = ln(a/b) নিয়ম ব্যবহার করা হলো। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ 3 ln<span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> = t<sub>1</sub> ln<span class=\"frac\"><span class=\"top\">23</span><span class=\"bot\">13</span></span>&nbsp;&nbsp;··· (3)",
+              "why": "k = (1/3)ln(23/13) বসিয়ে দুই পাশ 3 দিয়ে গুণ।"
+            },
+            {
+              "math": "কক্ষ তাপমাত্রার সমান হবে মানে T<sub>1</sub> → 70",
+              "why": "পরিবেশের তাপমাত্রা 70°F।"
+            },
+            {
+              "math": "⇒ T<sub>1</sub> − 70 → 0",
+              "why": "দুই পাশ থেকে 70 বিয়োগ।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> → ∞",
+              "why": "হর 0 এর কাছে গেলে ভগ্নাংশ অনেক বড় হয়ে যায়। [বেসিক-৯: t → ∞ এর আচরণ]"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">230</span><span class=\"bot\">T<sub>1</sub> − 70</span></span> → ∞",
+              "why": "ln এর ভেতরের মান অসীম হলে ln ও অসীম হয়।"
+            },
+            {
+              "math": "⇒ t<sub>1</sub> → ∞",
+              "why": "(3) থেকে বাম পাশ অসীম, তাই ডান পাশের t₁ও অসীম।"
+            },
+            {
+              "math": "∴ অনন্ত সময় পরে পিঠার তাপমাত্রা কক্ষ তাপমাত্রায় পৌঁছাবে",
+              "why": "সসীম সময়ে পুরোপুরি 70°F হয় না, ধীরে ধীরে কাছে যায়।"
             }
           ],
           "summary": {
@@ -2108,40 +2680,80 @@
           "title": "সমস্যা-১১: 0.2 হেনরী আবেশ ও 50 ওহম রোধবিশিষ্ট একটি সার্কিটে 30 ভোল্ট প্রয়োগ করা হলো। I(0) = 0 হলে I(t) নির্ণয় কর এবং অনেক সময় পর বিদ্যুৎ কত হবে? [NUH(NM)-2006]",
           "steps": [
             {
-              "math": "L <span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + RI = V(t) ··· (1)",
-              "why": "বৈদ্যুতিক সার্কিটের অন্তরক সমীকরণ।"
+              "math": "L<span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + RI = V(t)&nbsp;&nbsp;··· (1)",
+              "why": "বৈদ্যুতিক সার্কিটের অন্তরক সমীকরণ। L আবেশ, R রোধ, V ভোল্টেজ।"
             },
             {
-              "math": "L = 0.2 = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">5</span></span>, R = 50, V = 30",
-              "why": "প্রদত্ত মান।"
+              "math": "L = 0.2 = 1/5, R = 50, V = 30",
+              "why": "প্রদত্ত মান। 0.2 = 1/5।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">5</span></span> <span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + 50I = 30 ⇒ <span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + 250I = 150 ··· (2)",
-              "why": "উভয় পক্ষকে 5 দিয়ে গুণ করে প্রথম ক্রমের রৈখিক আকারে আনা হলো। [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">5</span></span><span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + 50I = 30",
+              "why": "(1) এ মান বসানো।"
             },
             {
-              "math": "I.F. = e<sup>∫250 dt</sup> = e<sup>250t</sup>",
-              "why": "ইন্টিগ্রেটিং ফ্যাক্টর। [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + 250I = 150&nbsp;&nbsp;··· (2)",
+              "why": "উভয় পক্ষকে 5 দিয়ে গুণ করা হলো (50 × 5 = 250, 30 × 5 = 150)। [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">d</span><span class=\"bot\">dt</span></span>(Ie<sup>250t</sup>) = 150e<sup>250t</sup> ··· (3)",
-              "why": "(2)-কে e^(250t) দিয়ে গুণ করলে বাম পক্ষ একটি গুণফলের অন্তরজ হয়। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
+              "math": "এটি dI/dt + PI = Q আকার; P = 250, Q = 150",
+              "why": "প্রথম ক্রমের রৈখিক সমীকরণের আকার চেনা হলো। [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
             },
             {
-              "math": "[I(t)e<sup>250t</sup>]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t</span><span>0</span></span> = 150 ∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t</span><span>0</span></span> e<sup>250t</sup> dt",
-              "why": "(3)-কে 0 থেকে t পর্যন্ত সমাকলন।"
+              "math": "I.F. = e<sup>∫P dt</sup>",
+              "why": "ইন্টিগ্রেটিং ফ্যাক্টর (I.F.) এর সূত্র। [বেসিক-৬: রৈখিক সমীকরণ ও I.F.]"
             },
             {
-              "math": "I(t)e<sup>250t</sup> − 0 = <span class=\"frac\"><span class=\"top\">150</span><span class=\"bot\">250</span></span>[e<sup>250t</sup> − 1]",
-              "why": "I(0) = 0 এবং ∫e^(250t)dt = e^(250t)/250। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ I.F. = e<sup>∫250 dt</sup>",
+              "why": "P = 250 বসানো।"
             },
             {
-              "math": "I(t) = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>[1 − e<sup>−250t</sup>]",
-              "why": "150/250 = 3/5, তারপর e^(250t) দিয়ে ভাগ। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ I.F. = e<sup>250t</sup>",
+              "why": "∫250 dt = 250t।"
             },
             {
-              "math": "lim<sub>t→∞</sub> I(t) = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>[1 − 0] = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span> অ্যাম্পিয়ার",
-              "why": "t বাড়লে e^(−250t) → 0। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "(2) × e<sup>250t</sup>: e<sup>250t</sup><span class=\"frac\"><span class=\"top\">dI</span><span class=\"bot\">dt</span></span> + 250e<sup>250t</sup>I = 150e<sup>250t</sup>",
+              "why": "সমীকরণের দুই পাশে I.F. গুণ করা হলো।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">d</span><span class=\"bot\">dt</span></span>(Ie<sup>250t</sup>) = 150e<sup>250t</sup>&nbsp;&nbsp;··· (3)",
+              "why": "বাম পাশটা গুণফলের অন্তরজের সূত্রে d/dt(I·e^(250t)) এর সমান। (সূত্র: (uv)′ = u′v + uv′)"
+            },
+            {
+              "math": "[I(t)e<sup>250t</sup>]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t</span><span>0</span></span> = 150∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t</span><span>0</span></span>e<sup>250t</sup>dt",
+              "why": "(3) কে 0 থেকে t পর্যন্ত সমাকলন।"
+            },
+            {
+              "math": "⇒ I(t)e<sup>250t</sup> − I(0)e<sup>0</sup> = 150[<span class=\"frac\"><span class=\"top\">e<sup>250t</sup></span><span class=\"bot\">250</span></span>]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>t</span><span>0</span></span>",
+              "why": "বাম পাশে সীমা বসানো। ডান পাশে ∫e^(250t)dt = e^(250t)/250। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ I(t)e<sup>250t</sup> − 0 = <span class=\"frac\"><span class=\"top\">150</span><span class=\"bot\">250</span></span>(e<sup>250t</sup> − 1)",
+              "why": "I(0) = 0 এবং e⁰ = 1।"
+            },
+            {
+              "math": "⇒ I(t)e<sup>250t</sup> = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>(e<sup>250t</sup> − 1)",
+              "why": "150/250 = 3/5।"
+            },
+            {
+              "math": "⇒ I(t) = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span><span class=\"frac\"><span class=\"top\">e<sup>250t</sup> − 1</span><span class=\"bot\">e<sup>250t</sup></span></span>",
+              "why": "e^(250t) দিয়ে ভাগ।"
+            },
+            {
+              "math": "⇒ I(t) = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>(1 − e<sup>−250t</sup>)",
+              "why": "ভগ্নাংশ ভেঙে 1 − e^(−250t) পাওয়া গেল। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "lim<sub>t→∞</sub> I(t) = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>(1 − lim<sub>t→∞</sub>e<sup>−250t</sup>)",
+              "why": "অনেক সময় পরে কত হবে তা বের করতে t → ∞। [বেসিক-৯: t → ∞ এর আচরণ]"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>(1 − 0)",
+              "why": "t বাড়লে e^(−250t) → 0।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span> অ্যাম্পিয়ার",
+              "why": "চূড়ান্ত বিদ্যুৎ। (V/R = 30/50 = 3/5 দিয়ে যাচাই করা যায়।)"
             }
           ],
           "summary": {
@@ -2171,43 +2783,147 @@
           "title": "সমস্যা-১২: রাসায়নিক দ্রব্যের 30 গ্রাম দ্রব 100 গ্রাম পানির সঙ্গে দ্রবীভূত হতে চায় (মিশ্রণ দ্রবণে 50 গ্রাম দ্রব দ্রবীভূত)। 2 ঘণ্টায় 10 গ্রাম দ্রবীভূত হলে 5 ঘণ্টায় কত দ্রবীভূত হবে? [NUH-2012]",
           "steps": [
             {
-              "math": "t ঘণ্টায় অদ্রবীভূত x গ্রাম",
-              "why": "প্রকৃত দ্রবণের ঘনত্ব (30 − x)/100 এবং মিশ্রিত দ্রবণের ঘনত্ব 50/100।"
+              "math": "ধরি t ঘণ্টায় অদ্রবীভূত x গ্রাম",
+              "why": "দ্রব মোট 30 গ্রাম। যে অংশ দ্রবীভূত হয়নি সেটা x।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx(<span class=\"frac\"><span class=\"top\">50</span><span class=\"bot\">100</span></span> − <span class=\"frac\"><span class=\"top\">30 − x</span><span class=\"bot\">100</span></span>) = kx<span class=\"frac\"><span class=\"top\">x + 20</span><span class=\"bot\">100</span></span>",
+              "math": "দ্রবীভূত = 30 − x",
+              "why": "মোট − অদ্রবীভূত।"
+            },
+            {
+              "math": "দ্রবণের ঘনত্ব = <span class=\"frac\"><span class=\"top\">30 − x</span><span class=\"bot\">100</span></span>",
+              "why": "100 গ্রাম পানিতে (30 − x) গ্রাম দ্রবীভূত।"
+            },
+            {
+              "math": "সম্পৃক্ত (মিশ্রিত) ঘনত্ব = <span class=\"frac\"><span class=\"top\">50</span><span class=\"bot\">100</span></span>",
+              "why": "প্রশ্ন অনুযায়ী 50 গ্রাম পর্যন্ত দ্রবীভূত হতে পারে।"
+            },
+            {
+              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx(<span class=\"frac\"><span class=\"top\">50</span><span class=\"bot\">100</span></span> − <span class=\"frac\"><span class=\"top\">30 − x</span><span class=\"bot\">100</span></span>)",
               "why": "অদ্রবীভূতের হার = k × x × ঘনত্বের পার্থক্য। [বেসিক-৫: নিউটনের শীতলীকরণ]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> − <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x + 20</span></span> = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">5</span></span> dt",
-              "why": "আংশিক ভগ্নাংশে ভেঙে: 1/(x(x+20)) = (1/20)(1/x − 1/(x+20))। [বেসিক-৭: আংশিক ভগ্নাংশ]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx<span class=\"frac\"><span class=\"top\">50 − 30 + x</span><span class=\"bot\">100</span></span>",
+              "why": "দুটি ভগ্নাংশের হর একই, তাই লব বিয়োগ।"
             },
             {
-              "math": "t = 0: x = 30; t = 2: x = 30 − 10 = 20",
-              "why": "2 ঘণ্টায় 10 গ্রাম দ্রবীভূত হলে অদ্রবীভূত 20 গ্রাম। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dt</span></span> = kx<span class=\"frac\"><span class=\"top\">x + 20</span><span class=\"bot\">100</span></span>",
+              "why": "50 − 30 = 20।"
             },
             {
-              "math": "[ln x − ln(x + 20)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>20</span><span>30</span></span> = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
-              "why": "0 থেকে 2 পর্যন্ত সমাকলন। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x(x + 20)</span></span> = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">100</span></span> dt",
+              "why": "চলক পৃথক। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">20</span><span class=\"bot\">40</span></span> − ln <span class=\"frac\"><span class=\"top\">30</span><span class=\"bot\">50</span></span> = ln <span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">6</span></span> = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
-              "why": "সীমা বসিয়ে সরল। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "আংশিক ভগ্নাংশ: <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x(x + 20)</span></span> = <span class=\"frac\"><span class=\"top\">A</span><span class=\"bot\">x</span></span> + <span class=\"frac\"><span class=\"top\">B</span><span class=\"bot\">x + 20</span></span>",
+              "why": "হরে দুটি আলাদা গুণনীয়ক আছে, তাই ভেঙে নিতে হবে। [বেসিক-৭: আংশিক ভগ্নাংশ]"
             },
             {
-              "math": "k = <span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">2</span></span> ln <span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">6</span></span> ≈ −0.46",
-              "why": "k ঋণাত্মক, কারণ অদ্রবীভূত পরিমাণ কমছে। [বেসিক-১: সমানুপাতিক ও হার] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ 1 = A(x + 20) + Bx",
+              "why": "হর সমান করে লব মিলানো হলো।"
             },
             {
-              "math": "ln <span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">x + 20</span></span> − ln <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span> = k",
-              "why": "t = 0, x = 30 থেকে t = 5, x = x পর্যন্ত। ডান পক্ষ (k/5)×5 = k। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা] [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "x = 0 বসিয়ে: 1 = 20A ⇒ A = 1/20",
+              "why": "x = 0 বসালে B এর পদ 0 হয়ে যায়।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">x + 20</span></span> = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>e<sup>−0.46</sup> ≈ 0.38 ⇒ x ≈ 12.3",
-              "why": "x = 0.38(x + 20) সমাধান করে x ≈ 12 গ্রাম অদ্রবীভূত।"
+              "math": "x = −20 বসিয়ে: 1 = −20B ⇒ B = −1/20",
+              "why": "x = −20 বসালে A এর পদ 0 হয়ে যায়।"
             },
             {
-              "math": "দ্রবীভূত = 30 − 12 ≈ 18 গ্রাম",
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x(x + 20)</span></span> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">20</span></span>(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x + 20</span></span>)",
+              "why": "A ও B এর মান বসানো।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">20</span></span>(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x + 20</span></span>)dx = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">100</span></span> dt",
+              "why": "এটা চলক পৃথক করা সমীকরণে বসানো।"
+            },
+            {
+              "math": "⇒ (<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x + 20</span></span>)dx = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">5</span></span> dt",
+              "why": "দুই পাশ 20 দিয়ে গুণ। 20/100 = 1/5।"
+            },
+            {
+              "math": "শর্ত: t = 0 তে x = 30; t = 2 তে x = 30 − 10 = 20",
+              "why": "2 ঘণ্টায় 10 গ্রাম দ্রবীভূত হলে অদ্রবীভূত 30 − 10 = 20। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>20</span><span>30</span></span>(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">x + 20</span></span>)dx = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">5</span></span>∫<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>2</span><span>0</span></span>dt",
+              "why": "সীমাসহ সমাকলন।"
+            },
+            {
+              "math": "⇒ [ln x − ln(x + 20)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>20</span><span>30</span></span> = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">5</span></span>[t]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>2</span><span>0</span></span>",
+              "why": "∫dx/x = ln x এবং ∫dx/(x+20) = ln(x+20)। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ (ln 20 − ln 40) − (ln 30 − ln 50) = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
+              "why": "সীমা বসানো: x = 20 হলে x + 20 = 40, x = 30 হলে x + 20 = 50।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">20</span><span class=\"bot\">40</span></span> − ln<span class=\"frac\"><span class=\"top\">30</span><span class=\"bot\">50</span></span> = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
+              "why": "ln a − ln b = ln(a/b)।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span> − ln<span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span> = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
+              "why": "20/40 = 1/2 এবং 30/50 = 3/5।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">6</span></span> = <span class=\"frac\"><span class=\"top\">2k</span><span class=\"bot\">5</span></span>",
+              "why": "(1/2) ÷ (3/5) = 5/6।"
+            },
+            {
+              "math": "⇒ k = <span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">2</span></span> ln<span class=\"frac\"><span class=\"top\">5</span><span class=\"bot\">6</span></span>",
+              "why": "দুই পাশ 5/2 দিয়ে গুণ।"
+            },
+            {
+              "math": "≈ 2.5 × (−0.1823) ≈ −0.46",
+              "why": "ln(5/6) ≈ −0.1823। k ঋণাত্মক, কারণ অদ্রবীভূত পরিমাণ কমছে। [বেসিক-১: সমানুপাতিক ও হার]"
+            },
+            {
+              "math": "এবার t = 0 তে x = 30; t = 5 তে x = x",
+              "why": "5 ঘণ্টা পর অদ্রবীভূত পরিমাণ x ধরা হলো।"
+            },
+            {
+              "math": "[ln x − ln(x + 20)]<span style=\"display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.62em;line-height:1.15;text-align:left;margin:0 .15em;min-height:2.1em\"><span>x</span><span>30</span></span> = <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">5</span></span>(5 − 0) = k",
+              "why": "আগের সমাকলনের মতোই, এবার t এর সীমা 0 থেকে 5।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">x + 20</span></span> − ln<span class=\"frac\"><span class=\"top\">30</span><span class=\"bot\">50</span></span> = k",
+              "why": "সীমা বসানো ও ln নিয়ম।"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">x + 20</span></span> = ln<span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span> + k",
+              "why": "ln(30/50) = ln(3/5), ডান পাশে নিয়ে যাওয়া।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">x + 20</span></span> = <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">5</span></span>e<sup>k</sup>",
+              "why": "ln বাদ দিয়ে e^k।"
+            },
+            {
+              "math": "= 0.6 × e<sup>−0.46</sup>",
+              "why": "3/5 = 0.6 এবং k ≈ −0.46।"
+            },
+            {
+              "math": "≈ 0.6 × 0.63 ≈ 0.38",
+              "why": "e^(−0.46) ≈ 0.63।"
+            },
+            {
+              "math": "⇒ x = 0.38(x + 20)",
+              "why": "আড়াআড়ি গুণ।"
+            },
+            {
+              "math": "⇒ x = 0.38x + 7.6",
+              "why": "0.38 × 20 = 7.6।"
+            },
+            {
+              "math": "⇒ 0.62x = 7.6",
+              "why": "0.38x বাম পাশে নিয়ে x − 0.38x = 0.62x।"
+            },
+            {
+              "math": "⇒ x ≈ 12.3",
+              "why": "7.6 ÷ 0.62 ≈ 12.3।"
+            },
+            {
+              "math": "দ্রবীভূত = 30 − 12.3 ≈ 18 গ্রাম",
               "why": "৫ ঘণ্টায় প্রায় 18 গ্রাম দ্রবীভূত হবে।"
             }
           ],
@@ -2238,44 +2954,168 @@
           "title": "সমস্যা-১৩: m kg ভরের বস্তু স্থির অবস্থা থেকে নিচে পড়ছে, বাধা বেগের বর্গের সমানুপাতিক। শেষ বেগ 50 m/s হলে 2 সেকেন্ড পরে বেগ কত? কত সময়ে বেগ 30 m/s হবে? [NUH-2015, BSc(Pass)-2007]",
           "steps": [
             {
-              "math": "m <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = mg − kv² ··· (1), g = 9.8",
-              "why": "বল = ওজন − বাধা (ভর × ত্বরণ = কার্যকরী বল)। [বেসিক-৮: পড়ন্ত বস্তু ও বল]"
+              "math": "m<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = mg − kv²&nbsp;&nbsp;··· (1), g = 9.8",
+              "why": "নিউটনের সূত্র: ভর × ত্বরণ = বল। নিচে ওজন mg, উপরে বাধা kv²। [বেসিক-৮: পড়ন্ত বস্তু ও বল]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = 9.8 − <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>k<sub>1</sub>²v² = <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>(16 − k<sub>1</sub>²v²)",
-              "why": "ধরা হলো k/m = (9.8/16)k₁², যাতে সমাকলন সহজ হয়। [বেসিক-৮: পড়ন্ত বস্তু ও বল]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = g − <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">m</span></span>v²",
+              "why": "m দিয়ে ভাগ।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">k<sub>1</sub>²v² − 16</span></span> = −<span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span> dt",
-              "why": "চলক পৃথক করা হলো। [বেসিক-২: চলক পৃথক ও সমাকলন]"
+              "math": "ধরি <span class=\"frac\"><span class=\"top\">k</span><span class=\"bot\">m</span></span> = <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>k<sub>1</sub>²",
+              "why": "সমাকলন সহজ করার জন্য ধ্রুবকটাকে এই আকারে লেখা হলো। k₁ নতুন ধ্রুবক। [বেসিক-৮: পড়ন্ত বস্তু ও বল]"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">8k<sub>1</sub></span></span> ln <span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = −<span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>t + ln c",
-              "why": "আংশিক ভগ্নাংশে ভেঙে সমাকলন। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৭: আংশিক ভগ্নাংশ]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = 9.8 − <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>k<sub>1</sub>²v²",
+              "why": "g = 9.8 এবং k/m এর মান বসানো।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = c<sub>1</sub>e<sup>−4.9k<sub>1</sub>t</sup>",
-              "why": "উভয় পক্ষকে 8k₁ দিয়ে গুণ করে সূচকে রূপান্তর। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dt</span></span> = <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>(16 − k<sub>1</sub>²v²)",
+              "why": "9.8 = (9.8/16) × 16, তাই (9.8/16) কমন নেওয়া গেল।"
             },
             {
-              "math": "t = 0, v = 0 ⇒ c<sub>1</sub> = −1 ··· (2)",
-              "why": "শুরুতে স্থির, তাই (−4)/(4) = −1। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">16 − k<sub>1</sub>²v²</span></span> = <span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>dt",
+              "why": "চলক পৃথক। [বেসিক-২: চলক পৃথক ও সমাকলন]"
             },
             {
-              "math": "t → ∞, v = 50 ⇒ <span class=\"frac\"><span class=\"top\">50k<sub>1</sub> − 4</span><span class=\"bot\">50k<sub>1</sub> + 4</span></span> = 0 ⇒ k<sub>1</sub> = <span class=\"frac\"><span class=\"top\">2</span><span class=\"bot\">25</span></span>",
-              "why": "অনেক সময় পরে e^(−4.9k₁t) → 0, তাই লব শূন্য। [বেসিক-৪: ln ও e এর নিয়ম] [বেসিক-৯: t → ∞ এর আচরণ]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">k<sub>1</sub>²v² − 16</span></span> = −<span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>dt",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
             },
             {
-              "math": "<span class=\"frac\"><span class=\"top\">v − 50</span><span class=\"bot\">v + 50</span></span> = −e<sup>−0.392t</sup>",
-              "why": "k₁ = 2/25 বসালে (2) এই রূপ নেয় (4.9 × 2/25 = 0.392)।"
+              "math": "k<sub>1</sub>²v² − 16 = (k<sub>1</sub>v − 4)(k<sub>1</sub>v + 4)",
+              "why": "a² − b² = (a − b)(a + b)।"
             },
             {
-              "math": "t = 2: <span class=\"frac\"><span class=\"top\">v − 50</span><span class=\"bot\">v + 50</span></span> = −e<sup>−0.784</sup> ≈ −0.46 ⇒ v ≈ 18.6 m/s",
-              "why": "বইয়ে প্রায় 18.5 m/s লেখা আছে (গোলাকার মানের পার্থক্য)। [বেসিক-৫: নিউটনের শীতলীকরণ]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">(k<sub>1</sub>v − 4)(k<sub>1</sub>v + 4)</span></span> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">8</span></span>(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">k<sub>1</sub>v − 4</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span>)",
+              "why": "আংশিক ভগ্নাংশ। যাচাই: দুই ভগ্নাংশ যোগ করলে লব (k₁v+4) − (k₁v−4) = 8 হয়। [বেসিক-৭: আংশিক ভগ্নাংশ]"
             },
             {
-              "math": "v = 30: e<sup>−0.392t</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">4</span></span> ⇒ t = <span class=\"frac\"><span class=\"top\">ln 4</span><span class=\"bot\">0.392</span></span> ≈ 3.5 সেকেন্ড",
-              "why": "(30 − 50)/(30 + 50) = −1/4। [বেসিক-৪: ln ও e এর নিয়ম]"
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">8</span></span>∫(<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">k<sub>1</sub>v − 4</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span>)dv = −<span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>∫dt",
+              "why": "দুই পাশ সমাকলন।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">8k<sub>1</sub></span></span> ln<span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = −<span class=\"frac\"><span class=\"top\">9.8</span><span class=\"bot\">16</span></span>t + ln c",
+              "why": "∫dv/(k₁v ∓ 4) = (1/k₁) ln(k₁v ∓ 4)। তারপর ln a − ln b = ln(a/b)। [বেসিক-৪: ln ও e এর নিয়ম]"
+            },
+            {
+              "math": "⇒ ln<span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = −4.9k<sub>1</sub>t + ln c<sub>1</sub>",
+              "why": "8k₁ দিয়ে গুণ। 8 × 9.8/16 = 4.9। নতুন ধ্রুবক c₁।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = c<sub>1</sub>e<sup>−4.9k<sub>1</sub>t</sup>",
+              "why": "ln বাদ দিয়ে e।"
+            },
+            {
+              "math": "শর্ত: t = 0 তে v = 0",
+              "why": "বস্তু স্থির অবস্থা থেকে পড়া শুরু করেছে। [বেসিক-৩: প্রাথমিক শর্ত ও সীমা]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">0 − 4</span><span class=\"bot\">0 + 4</span></span> = c<sub>1</sub>·1",
+              "why": "v = 0, t = 0 বসানো এবং e⁰ = 1।"
+            },
+            {
+              "math": "⇒ c<sub>1</sub> = −1&nbsp;&nbsp;··· (2)",
+              "why": "−4/4 = −1।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">k<sub>1</sub>v − 4</span><span class=\"bot\">k<sub>1</sub>v + 4</span></span> = −e<sup>−4.9k<sub>1</sub>t</sup>",
+              "why": "c₁ = −1 বসানো।"
+            },
+            {
+              "math": "শেষ বেগ: t → ∞ হলে v = 50",
+              "why": "অনেক সময় পরে বেগ আর বাড়ে না, সেটাই শেষ বেগ। [বেসিক-৯: t → ∞ এর আচরণ]"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">50k<sub>1</sub> − 4</span><span class=\"bot\">50k<sub>1</sub> + 4</span></span> = −e<sup>−∞</sup> = 0",
+              "why": "t → ∞ হলে e^(−4.9k₁t) → 0।"
+            },
+            {
+              "math": "⇒ 50k<sub>1</sub> − 4 = 0",
+              "why": "ভগ্নাংশ 0 হতে হলে লব 0।"
+            },
+            {
+              "math": "⇒ k<sub>1</sub> = <span class=\"frac\"><span class=\"top\">4</span><span class=\"bot\">50</span></span> = <span class=\"frac\"><span class=\"top\">2</span><span class=\"bot\">25</span></span>",
+              "why": "4 ÷ 50 = 2/25।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">(2/25)v − 4</span><span class=\"bot\">(2/25)v + 4</span></span> = <span class=\"frac\"><span class=\"top\">v − 50</span><span class=\"bot\">v + 50</span></span>",
+              "why": "লব ও হর দুটিকেই 25/2 দিয়ে গুণ করা হলো (4 × 25/2 = 50)।"
+            },
+            {
+              "math": "4.9k<sub>1</sub> = 4.9 × 2/25 = 0.392",
+              "why": "সূচকের ঘাত হিসাব।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">v − 50</span><span class=\"bot\">v + 50</span></span> = −e<sup>−0.392t</sup>&nbsp;&nbsp;··· (3)",
+              "why": "(2) এ k₁ বসানো।"
+            },
+            {
+              "math": "প্রশ্ন ১: t = 2 এ v = ?",
+              "why": "2 সেকেন্ড পরে বেগ।"
+            },
+            {
+              "math": "<span class=\"frac\"><span class=\"top\">v − 50</span><span class=\"bot\">v + 50</span></span> = −e<sup>−0.784</sup>",
+              "why": "(3) এ t = 2। 0.392 × 2 = 0.784।"
+            },
+            {
+              "math": "≈ −0.46",
+              "why": "e^(−0.784) ≈ 0.46।"
+            },
+            {
+              "math": "⇒ v − 50 = −0.46(v + 50)",
+              "why": "আড়াআড়ি গুণ।"
+            },
+            {
+              "math": "⇒ v − 50 = −0.46v − 23",
+              "why": "0.46 × 50 = 23।"
+            },
+            {
+              "math": "⇒ 1.46v = 27",
+              "why": "−0.46v বাম পাশে এবং −50 ডান পাশে নিয়ে।"
+            },
+            {
+              "math": "⇒ v ≈ 18.5 m/s",
+              "why": "27 ÷ 1.46 ≈ 18.5, যা বইয়ের উত্তরের সঙ্গে মেলে। (আরও সূক্ষ্ম মানে ≈ 18.6।)"
+            },
+            {
+              "math": "প্রশ্ন ২: v = 30 হলে t = ?",
+              "why": "কত সময়ে বেগ 30 m/s হবে।"
+            },
+            {
+              "math": "<span class=\"frac\"><span class=\"top\">30 − 50</span><span class=\"bot\">30 + 50</span></span> = −e<sup>−0.392t</sup>",
+              "why": "(3) এ v = 30।"
+            },
+            {
+              "math": "⇒ <span class=\"frac\"><span class=\"top\">−20</span><span class=\"bot\">80</span></span> = −e<sup>−0.392t</sup>",
+              "why": "লব, হর হিসাব।"
+            },
+            {
+              "math": "⇒ −<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">4</span></span> = −e<sup>−0.392t</sup>",
+              "why": "−20/80 = −1/4।"
+            },
+            {
+              "math": "⇒ e<sup>−0.392t</sup> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">4</span></span>",
+              "why": "দুই পাশ −1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ −0.392t = ln(1/4) = −ln 4",
+              "why": "দুই পাশে ln।"
+            },
+            {
+              "math": "⇒ 0.392t = ln 4",
+              "why": "−1 দিয়ে গুণ।"
+            },
+            {
+              "math": "⇒ t = <span class=\"frac\"><span class=\"top\">ln 4</span><span class=\"bot\">0.392</span></span>",
+              "why": "0.392 দিয়ে ভাগ।"
+            },
+            {
+              "math": "= <span class=\"frac\"><span class=\"top\">1.386</span><span class=\"bot\">0.392</span></span>",
+              "why": "ln 4 ≈ 1.386।"
+            },
+            {
+              "math": "≈ 3.5 সেকেন্ড",
+              "why": "1.386 ÷ 0.392 ≈ 3.5।"
             }
           ],
           "summary": {
