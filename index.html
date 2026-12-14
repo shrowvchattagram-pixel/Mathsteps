@@ -24,10 +24,10 @@ h1{font-size:1.35rem;margin:4px 0 2px}
 .step.open{border-color:var(--acc)}
 .row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.8rem;display:grid;place-items:center;font-weight:600}
-.m{font-size:1.1rem;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.m{font-size:calc(1.1rem * var(--mz,1));font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;min-width:0;padding:4px 0;display:block}
 .chev{color:var(--mute);transition:transform .2s;font-size:1.2rem}
 .step.open .chev{transform:rotate(90deg)}
-.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line)}
+.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:calc(.95rem * var(--wz,1));border-top:1px dashed var(--line)}
 .step.open .why{display:block}
 .why b{color:var(--acc)}
 .controls{display:flex;gap:8px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -50,10 +50,15 @@ sub{font-size:0.72em;line-height:0}
 .sum{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:14px 0 8px}
 .sum h3{font-size:.95rem;margin:12px 0 4px;color:var(--acc)}
 .sum h3:first-child{margin-top:0}
-.sum ol{margin:0;padding-left:20px;font-size:.95rem}
-.sum p{margin:0;font-size:.95rem}
+.sum ol{margin:0;padding-left:20px;font-size:calc(.95rem * var(--wz,1))}
+.sum p{margin:0;font-size:calc(.95rem * var(--wz,1))}
 .sum .go{display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid var(--acc);border-radius:99px;background:var(--accbg);color:var(--acc);font:inherit;font-size:.85rem;cursor:pointer}
-.sum .sim{font-size:.92rem;margin:2px 0}
+.sum .sim{font-size:calc(.92rem * var(--wz,1));margin:2px 0}
+.zoom{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.zoom .zg{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:2px 4px;font-size:.82rem;color:var(--mute)}
+.zoom .zg span{padding:0 4px}
+.zoom .zb{border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;padding:3px 10px;cursor:pointer;border-radius:6px}
+.zoom .zb:active{background:var(--accbg)}
 </style>
 </head>
 <body>
@@ -62,6 +67,10 @@ sub{font-size:0.72em;line-height:0}
 <p class="sub">চ্যাপ্টার বেছে নাও, তারপর সমস্যা বেছে যেকোনো লাইনে ট্যাপ করে ব্যাখ্যা দেখো।</p>
 <div class="chapters" id="chapters"></div>
 <div class="tabs" id="tabs"></div>
+<div class="zoom">
+  <div class="zg"><span>গণিত</span><button class="zb" id="mzm" aria-label="গণিত ছোট">A−</button><button class="zb" id="mzp" aria-label="গণিত বড়">A+</button></div>
+  <div class="zg"><span>ব্যাখ্যা</span><button class="zb" id="wzm" aria-label="ব্যাখ্যা ছোট">A−</button><button class="zb" id="wzp" aria-label="ব্যাখ্যা বড়">A+</button></div>
+</div>
 <div class="controls">
   <div class="ctrl-group">
     <button class="ctrl-btn" id="openAll">সব ব্যাখ্যা খুলুন</button>
@@ -194,6 +203,19 @@ function start(){
       else{out.innerHTML='<div class="err">ডেটা লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</div>'}
     });
 }
+
+var MZ=1,WZ=1;
+function applyZoom(){
+  document.documentElement.style.setProperty("--mz",MZ);
+  document.documentElement.style.setProperty("--wz",WZ);
+  try{localStorage.setItem("mathsteps_zoom",JSON.stringify([MZ,WZ]))}catch(e){}
+}
+function clampZ(v){v=Math.round(v*10)/10;return Math.max(0.6,Math.min(2.2,v))}
+(function(){try{var z=JSON.parse(localStorage.getItem("mathsteps_zoom"));if(z){MZ=clampZ(+z[0]||1);WZ=clampZ(+z[1]||1)}}catch(e){}applyZoom()})();
+$("mzm").onclick=function(){MZ=clampZ(MZ-0.1);applyZoom()};
+$("mzp").onclick=function(){MZ=clampZ(MZ+0.1);applyZoom()};
+$("wzm").onclick=function(){WZ=clampZ(WZ-0.1);applyZoom()};
+$("wzp").onclick=function(){WZ=clampZ(WZ+0.1);applyZoom()};
 
 $("openAll").onclick=function(){
   document.querySelectorAll(".step").forEach(function(el){
