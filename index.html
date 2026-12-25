@@ -55,6 +55,8 @@ sub{font-size:0.72em;line-height:0}
 .chapters{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
 .chip.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.search{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px;border-radius:10px;font:inherit;font-size:.9rem;margin-bottom:8px}
+.search:focus{outline:none;border-color:var(--acc)}
 .note{color:var(--mute);font-size:.85rem;margin:8px 0}
 .err{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 
@@ -93,6 +95,8 @@ sub{font-size:0.72em;line-height:0}
 <main>
 <h1>🧮 ম্যাথ ধাপ ব্যাখ্যা</h1>
 <p class="sub">চ্যাপ্টার বেছে নাও, তারপর সমস্যা বেছে যেকোনো লাইনে ট্যাপ করে ব্যাখ্যা দেখো।</p>
+<div class="chapters" id="courses"></div>
+<input type="search" id="q" class="search" placeholder="অধ্যায় খুঁজুন (নম্বর বা নাম লিখুন)" autocomplete="off">
 <div class="chapters" id="chapters"></div>
 <div class="tabs" id="tabs"></div>
 <div class="controls">
@@ -109,14 +113,13 @@ sub{font-size:0.72em;line-height:0}
 <p class="note" id="status"></p>
 </main>
 <script>
-// ডেটা ফাইলের ঠিকানা: এখানে নিজের হোস্ট করা chapters.json-এর লিংক বসানো যাবে।
-// একই ফোল্ডারে থাকলে নিচেরটাই ঠিক আছে।
-var DATA_URL = "chapters.json";
-var CACHE_KEY = "mathsteps_data_v1";
+// কোর্স ও অধ্যায়ের তালিকা এই ফাইলে। প্রতিটি অধ্যায়ের নিজস্ব জেসন ফাইল আছে (courses.json-এ লেখা পথে)।
+var INDEX_URL = "courses.json";
+var INDEX_KEY = "mathsteps_index_v1";
 
 var $=function(i){return document.getElementById(i)};
-var chaptersEl=$("chapters"),tabs=$("tabs"),out=$("out"),statusEl=$("status");
-var DATA=null,ci=0,pi=0;
+var coursesEl=$("courses"),qEl=$("q"),chaptersEl=$("chapters"),tabs=$("tabs"),out=$("out"),statusEl=$("status");
+var INDEX=null,course=null,chap=null,CH=null,pi=0,tok=0;
 
 function mk(tag,cls,html){
   var e=document.createElement(tag);
@@ -124,10 +127,16 @@ function mk(tag,cls,html){
   if(html!=null)e.innerHTML=html;
   return e;
 }
-function saveCache(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d))}catch(e){}}
-function loadCache(){try{var s=localStorage.getItem(CACHE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
-function saveSel(){try{localStorage.setItem("mathsteps_sel",JSON.stringify([ci,pi]))}catch(e){}}
-function loadSel(){try{return JSON.parse(localStorage.getItem("mathsteps_sel"))||[0,0]}catch(e){return [0,0]}}
+function saveCache(k,d){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}}
+function loadCache(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
+function saveSel(){try{localStorage.setItem("mathsteps_sel2",JSON.stringify({c:course&&course.id,h:chap&&chap.id,p:pi}))}catch(e){}}
+function loadSel(){try{return JSON.parse(localStorage.getItem("mathsteps_sel2"))||{}}catch(e){return {}}}
+
+var BN="০১২৩৪৫৬৭৮৯";
+function bn(n){return String(n).replace(/\d/g,function(d){return BN.charAt(d)})}
+function norm(s){return String(s).toLowerCase().replace(/[০-৯]/g,function(c){return BN.indexOf(c)}).replace(/\s+/g," ").trim()}
+function chLabel(c){return "অধ্যায় "+bn(c.number)+": "+c.title}
+function chKey(c){return norm("অধ্যায় "+c.number+" chapter "+c.number+" ch "+c.number+" "+c.title)}
 
 function info(cls,badge,label,fill){
   var box=mk("div","step info"),b=mk("button","row");
@@ -194,7 +203,7 @@ function renderProblem(p){
     b.appendChild(mk("span","chev","›"));
     var w=mk("div","why");
     w.appendChild(mk("b",null,"ব্যাখ্যা: "));
-    w.appendChild(document.createTextNode(s.why));
+    var wt=mk("span",null,s.why);w.appendChild(wt);
     b.onclick=function(){
       var o=box.classList.toggle("open");
       b.setAttribute("aria-expanded",o);
@@ -207,7 +216,7 @@ function renderProblem(p){
 }
 
 function pickProblem(i){
-  var ps=DATA.chapters[ci].problems;
+  var ps=CH.problems;
   if(i<0)i=ps.length-1;
   if(i>=ps.length)i=0;
   pi=i;saveSel();
@@ -216,46 +225,86 @@ function pickProblem(i){
   window.scrollTo(0,0);
 }
 
-function pickChapter(c,keepProblem){
-  ci=c;if(!keepProblem)pi=0;
-  [].forEach.call(chaptersEl.children,function(t,k){t.classList.toggle("on",k===c)});
+function showChapter(entry,d,msg,p){
+  chap=entry;CH=d.chapter;
+  renderChapters();
   tabs.innerHTML="";
-  DATA.chapters[c].problems.forEach(function(p,i){
-    var t=mk("button","tab",p.label);
+  CH.problems.forEach(function(pr,i){
+    var t=mk("button","tab",pr.label);
     t.onclick=function(){pickProblem(i)};
     tabs.appendChild(t);
   });
-  pickProblem(pi);
+  if(!(p>=0&&p<CH.problems.length))p=0;
+  pickProblem(p);
+  statusEl.textContent=msg+" · আপডেট: "+(d.updated||"")+" · সমস্যা "+CH.problems.length+"টি";
 }
 
-function build(){
+function loadChapter(entry,p){
+  var key="mathsteps_ch_"+entry.id,cached=loadCache(key),my=++tok;
+  chap=entry;saveSel();renderChapters();
+  fetch(entry.file+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+    .then(function(d){if(my!==tok)return;saveCache(key,d);showChapter(entry,d,"সর্বশেষ ডেটা",p)})
+    .catch(function(){
+      if(my!==tok)return;
+      if(cached){showChapter(entry,cached,"অফলাইন (সেভ করা ডেটা)",p)}
+      else{out.innerHTML='<div class="err">অধ্যায়টি লোড হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।</div>'}
+    });
+}
+
+function renderCourses(){
+  coursesEl.innerHTML="";
+  INDEX.courses.forEach(function(c){
+    var b=mk("button","chip"+(course&&course.id===c.id?" on":""),c.name);
+    b.onclick=function(){selectCourse(c.id)};
+    coursesEl.appendChild(b);
+  });
+}
+
+function renderChapters(){
   chaptersEl.innerHTML="";
-  DATA.chapters.forEach(function(c,i){
-    var b=mk("button","chip",c.title);
-    b.onclick=function(){pickChapter(i,false)};
+  if(!course)return;
+  var q=norm(qEl.value),n=0;
+  course.chapters.forEach(function(c){
+    if(q&&chKey(c).indexOf(q)<0)return;
+    n++;
+    var b=mk("button","chip"+(chap&&chap.id===c.id?" on":""),chLabel(c));
+    b.onclick=function(){loadChapter(c,0)};
     chaptersEl.appendChild(b);
   });
-  var sel=loadSel();
-  if(sel[0]>=DATA.chapters.length||sel[1]>=DATA.chapters[sel[0]].problems.length)sel=[0,0];
-  ci=sel[0];pi=sel[1];
-  pickChapter(ci,true);
+  if(!n)chaptersEl.appendChild(mk("span","note","কোনো অধ্যায় পাওয়া যায়নি"));
 }
 
-function show(d,msg){
-  DATA=d;build();
-  statusEl.textContent=msg+" · আপডেট: "+(d.updated||"")+" · চ্যাপ্টার "+d.chapters.length+"টি";
+function selectCourse(id,chapId,p){
+  course=null;
+  INDEX.courses.forEach(function(c){if(c.id===id)course=c});
+  if(!course)course=INDEX.courses[0];
+  qEl.value="";
+  var entry=course.chapters[0];
+  course.chapters.forEach(function(c){if(c.id===chapId)entry=c});
+  renderCourses();
+  if(entry)loadChapter(entry,p||0);
+  else{chap=null;renderChapters()}
+}
+
+function begin(idx,fromCache){
+  INDEX=idx;
+  var s=loadSel();
+  selectCourse(s.c,s.h,s.p);
 }
 
 function start(){
-  var cached=loadCache();
-  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"})
+  var cached=loadCache(INDEX_KEY);
+  fetch(INDEX_URL+"?t="+Date.now(),{cache:"no-store"})
     .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
-    .then(function(d){saveCache(d);show(d,"সর্বশেষ ডেটা")})
+    .then(function(d){saveCache(INDEX_KEY,d);begin(d)})
     .catch(function(){
-      if(cached){show(cached,"অফলাইন (সেভ করা ডেটা)")}
+      if(cached){begin(cached)}
       else{out.innerHTML='<div class="err">ডেটা লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</div>'}
     });
 }
+
+qEl.oninput=renderChapters;
 
 $("openAll").onclick=function(){
   document.querySelectorAll(".step:not(.info)").forEach(function(el){

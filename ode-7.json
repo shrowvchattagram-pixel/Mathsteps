@@ -1,0 +1,1056 @@
+{
+ "version": 1,
+ "updated": "2026-12-14",
+ "chapter": {
+  "id": "ode-7",
+  "title": "ODE — অধ্যায় ৭: ট্রাজেক্টরী",
+  "problems": [
+   {
+    "label": "বেসিক",
+    "title": "বেসিক: ট্রাজেক্টরীর আগে যা জানা দরকার। (সমস্যার ব্যাখ্যায় [বেসিক-৩] ইত্যাদি লেখা দেখলে এখানকার ওই নম্বরের ধাপে ফিরে এসো।)",
+    "steps": [
+     {
+      "math": "f(x, y, a) = 0",
+      "why": "রেখাগোত্র হলো একই ধরনের অসংখ্য রেখার সংগ্রহ, যেখানে একটি প্যারামিটার (a বা c) বদলালে একটা করে নতুন রেখা পাওয়া যায়। যেমন x² + y² = a² হলো বৃত্তের গোত্র: a এর প্রতিটি মানে একটি বৃত্ত। ট্রাজেক্টরী হলো আরেকটি রেখাগোত্র, যার প্রতিটি রেখা প্রদত্ত গোত্রের সব রেখাকে একই কোণে ছেদ করে। কোণটি 90° হলে লম্ব ট্রাজেক্টরী, অন্য কোণ হলে বক্র (α) ট্রাজেক্টরী।"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">d</span><span class=\"bot\">dx</span></span>f(x, y, a) = 0 ⇒ φ(x, y, <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>) = 0",
+      "why": "প্রদত্ত গোত্রের অন্তরক সমীকরণ আগে বের করতে হয়, কারণ অন্তরক সমীকরণে প্যারামিটার থাকে না আর শুধু ঢাল dy/dx থাকে। নিয়ম আগের অধ্যায়ের মতোই: একটি প্যারামিটার থাকলে একবার x এর সাপেক্ষে অন্তরীকরণ করে মূল সমীকরণ থেকে প্যারামিটারের মান বসিয়ে বা ভাগ করে তা বাদ দাও। প্যারামিটার একা করে নিয়ে অন্তরীকরণ করাও একটি সহজ উপায়। গুণফল আর ভাগফলের অন্তরীকরণ সূত্র এবং y² এর অন্তরজ 2y·dy/dx লাগবে।"
+     },
+     {
+      "math": "m<sub>1</sub>m<sub>2</sub> = −1 ⇒ <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> → −<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "কোনো বিন্দুতে বক্ররেখার ঢাল হলো ওই বিন্দুর স্পর্শকের ঢাল dy/dx। দুটি রেখা পরস্পর লম্ব হলে তাদের ঢালের গুণফল −1। তাই প্রদত্ত গোত্রের ঢাল dy/dx হলে লম্ব গোত্রের ঢাল −dx/dy। এ কারণেই অন্তরক সমীকরণে dy/dx এর জায়গায় −dx/dy বসাতে হয়।"
+     },
+     {
+      "math": "x<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup> বৃত্ত ; <span class=\"frac\"><span class=\"top\">x<sup>2</sup></span><span class=\"bot\">a<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"top\">y<sup>2</sup></span><span class=\"bot\">b<sup>2</sup></span></span> = 1 ইলিপ্স ; y<sup>2</sup> = 4ax প্যারাবোলা ; xy = c<sup>2</sup> হাইপারবোলা",
+      "why": "উত্তরে যে সমীকরণ আসে সেটা কোন ধরনের রেখা, চিনে নেওয়ার জন্য সাধারণ রূপগুলো মনে রাখো। x² + y² = a²: মূলবিন্দু কেন্দ্র বৃত্ত। x²/a² + y²/b² = 1: ইলিপ্স। y² = 4ax: x-অক্ষ বরাবর খোলা প্যারাবোলা। xy = c² এবং x² − y² = c: আয়তাকার হাইপারবোলা। এই চেনা থাকলে উত্তরের শেষে কোন রেখার গোত্র তা মন্তব্য হিসেবে লিখতে পারবে।"
+     },
+     {
+      "math": "φ(r, θ, <span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span>) = 0 ⇒ φ(r, θ, −r<sup>2</sup> <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span>) = 0",
+      "why": "পোলার স্থানাঙ্কে বিন্দু (r, θ) দিয়ে প্রকাশ হয়। সেখানে অন্তরীকরণ করতে হয় θ এর সাপেক্ষে। পোলার ক্ষেত্রে লম্ব হওয়ার শর্ত থেকে dr/dθ এর জায়গায় −r²·dθ/dr বসাতে হয়। ক্যার্তেসীয় স্থানাঙ্কে আমরা −dx/dy বসাতাম, এখানে তার পোলার রূপ এটি। কাজের ধাপগুলো একই: অন্তরীকরণ, প্যারামিটার সরানো, বদলানো, সমাধান।"
+     },
+     {
+      "math": "∫ <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = ln x ; ∫ cot θ dθ = ln sin θ",
+      "why": "লম্ব সমীকরণটি সাধারণত চলক পৃথক করা যায়, অর্থাৎ x এর অংশ এক পাশে আর y এর অংশ অন্য পাশে আনা যায়। তারপর দুই পাশ আলাদা করে সমাকলন করা হয়। সমাকলনের সূত্র: ∫dx/x = ln x, ∫x dx = x²/2, ∫cot θ dθ = ln sin θ, ∫tan θ dθ = −ln cos θ। ধ্রুবক ln c আকারে লিখলে ln সহজে সরে যায়।"
+     },
+     {
+      "math": "y = vx ⇒ <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = v + x<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dx</span></span>",
+      "why": "যে সমীকরণে x ও y একই মাত্রায় আসে (যেমন dy/dx = (y²−x²)/(2xy)), তাকে সমমাত্রিক সমীকরণ বলে। এটা সমাধানের কৌশল: y = vx ধরলে dy/dx = v + x·dv/dx হয় (গুণের সূত্রে)। তখন সমীকরণ v ও x এর মধ্যে চলক পৃথকযোগ্য হয়ে যায়। সমাধানের শেষে v = y/x বসিয়ে আবার x, y এ ফিরতে হয়।"
+     },
+     {
+      "math": "α-ট্রাজেক্টরী: <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> → <span class=\"frac\"><span class=\"top\">dy/dx − tan α</span><span class=\"bot\">1 + (dy/dx) tan α</span></span>",
+      "why": "যে ট্রাজেক্টরী গোত্রকে 90° এর বদলে ধ্রুবক α কোণে ছেদ করে, সেখানে dy/dx এর জায়গায় বইয়ের সূত্র (dy/dx − tan α)/(1 + dy/dx · tan α) বসাতে হয়। α = 90° হলে এটি −dx/dy রূপে চলে আসে, অর্থাৎ লম্ব ট্রাজেক্টরীই এর বিশেষ রূপ। 45° এর জন্য tan 45° = 1। কোণ কোন দিকে মাপা হচ্ছে তা ঠিক করতে সংশ্লিষ্ট সমস্যার ব্যাখ্যা দেখো।"
+     },
+     {
+      "math": "লম্ব সমীকরণ ≡ মূল সমীকরণ ⇒ গোত্রটি self-orthogonal",
+      "why": "dy/dx এর জায়গায় −dx/dy বসানোর পর যদি আবার ঠিক আগের সমীকরণটাই পাওয়া যায়, তাহলে ওই গোত্রটি নিজেই নিজের লম্ব ট্রাজেক্টরী গোত্র, অর্থাৎ self-orthogonal। y² = 4a(x + a) এবং সমফোকাস কনিক এর উদাহরণ। এ ধরনের প্রশ্নে নতুন করে সমাকলন লাগে না, দুটি সমীকরণ মিলিয়ে দেখালেই হয়।"
+     }
+    ]
+   },
+   {
+    "label": "৭.১–৭.৩ নিয়ম",
+    "title": "৭.১–৭.৩ ট্রাজেক্টরী নির্ণয়ের নিয়ম (সারকথা)",
+    "steps": [
+     {
+      "math": "f(x, y, a) = 0 ··· (1)",
+      "why": "প্রদত্ত রেখাগোত্র। a একটি ইচ্ছামূলক প্যারামিটার। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "φ(x, y, <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>) = 0 ··· (2)",
+      "why": "(1)-কে x এর সাপেক্ষে অন্তরীকরণ করে a অপসারণ করলে অন্তরক সমীকরণ পাওয়া যায়। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "লম্ব (কার্তেসীয়): <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> → −<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "লম্ব রেখার ঢালের গুণফল −1, তাই (2)-এ dy/dx এর জায়গায় −dx/dy বসিয়ে সমাধান করলে লম্ব ট্রাজেক্টরী পাওয়া যায়।"
+     },
+     {
+      "math": "লম্ব (পোলার): <span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> → −r² <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span>",
+      "why": "পোলার স্থানাঙ্কে θ এর সাপেক্ষে অন্তরীকরণ করে a অপসারণের পর dr/dθ এর জায়গায় −r² dθ/dr বসাতে হয়। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "α-ট্রাজেক্টরী: <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> → <span class=\"frac\"><span class=\"top\">dy/dx − tan α</span><span class=\"bot\">1 + (dy/dx) tan α</span></span>",
+      "why": "যে ট্রাজেক্টরী রেখাগোত্রকে ধ্রুবক কোণ α তে ছেদ করে তার জন্য বইয়ের সূত্র (3)–(4)। α = 90° বসালে লম্ব ট্রাজেক্টরী পাওয়া যায়। (সমস্যা-১৪ এ বই কোণ মাপার উল্টো দিক ধরে এর বিপরীত চিহ্নের রূপ ব্যবহার করেছে।) [বেসিক-৮: α-ট্রাজেক্টরী]"
+     }
+    ],
+    "explain": "লম্ব ট্রাজেক্টরীর নিয়মগুলোর সারকথা: গোত্র থেকে অন্তরক সমীকরণ বানাও। কার্তেসীয়তে dy/dx এর বদলে −dx/dy এবং পোলারে dr/dθ এর বদলে −r² dθ/dr বসিয়ে আবার সমাধান করো।",
+    "symbols": [
+     {
+      "s": "f(x, y, a) = 0",
+      "m": "প্রদত্ত রেখাগোত্র"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক), এটি সরাতে হয়"
+     },
+     {
+      "s": "φ",
+      "m": "অন্তরক সমীকরণ বোঝানোর চিহ্ন"
+     },
+     {
+      "s": "α",
+      "m": "গোত্র ও ট্রাজেক্টরীর ছেদ কোণ (লম্ব হলে 90°)"
+     },
+     {
+      "s": "r, θ",
+      "m": "পোলার স্থানাঙ্ক"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১",
+    "title": "সমস্যা-১: xy = c² হাইপারবোলার লম্বপথ জোট নির্ণয় কর। [NUH(NM)-2009, BSc(Pass)-2007, 2022]",
+    "steps": [
+     {
+      "math": "xy = c²",
+      "why": "প্রদত্ত সমীকরণ (c ইচ্ছামূলক ধ্রুবক)। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "y + x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ··· (1)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। গুণের সূত্রে (xy)′ = y + x·dy/dx। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y − x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 0",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "y dy − x dx = 0 ⇒ x dx − y dy = 0",
+      "why": "dy দিয়ে গুণ করে চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">2</span></span> − <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">2</span></span> = <span class=\"frac\"><span class=\"top\">a²</span><span class=\"bot\">2</span></span> ⇒ x² − y² = a²",
+      "why": "সমাকলন করে ধ্রুবকের নাম a²/2 দেওয়া। এটি আয়তাকার হাইপারবোলা জোট (চিত্র বইয়ে আছে)। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "xy = c² আয়তাকার হাইপারবোলা গোত্রের প্রতিটি রেখাকে 90° কোণে কাটে এমন রেখাগোত্রের সমীকরণ বের করতে হবে।",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-২",
+    "title": "সমস্যা-২: ay² = x³ রেখাগোত্রের লম্বপথ জোট নির্ণয় কর (a পরিবর্তক পরামিতি)। [NUH(NM)-2007, DUHAC-2018]",
+    "steps": [
+     {
+      "math": "ay² = x³ ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2ay<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 3x²",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "2ay²<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 3x²y",
+      "why": "উভয় পক্ষকে y দিয়ে গুণ করা হলো, যাতে ay² পাওয়া যায়।"
+     },
+     {
+      "math": "2x³<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 3x²y ⇒ 2x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 3y ··· (2)",
+      "why": "(1) থেকে ay² = x³ বসিয়ে a অপসারণ, তারপর x² দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "−2x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 3y",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "2x dx + 3y dy = 0",
+      "why": "−2x dx = 3y dy কে সাজানো।"
+     },
+     {
+      "math": "x² + <span class=\"frac\"><span class=\"top\">3y²</span><span class=\"bot\">2</span></span> = <span class=\"frac\"><span class=\"top\">c²</span><span class=\"bot\">2</span></span> ⇒ 2x² + 3y² = c²",
+      "why": "সমাকলন করে ধ্রুবকের নাম c²/2 দেওয়া। এটি ইলিপ্সের জোট। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "ay² = x³ গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। আগে অন্তরীকরণ করে a সরাতে হবে, তারপর dy/dx এর জায়গায় −dx/dy বসাতে হবে।",
+    "symbols": [
+     {
+      "s": "a",
+      "m": "পরিবর্তক প্যারামিটার, এটি সরাতে হবে"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৩",
+    "title": "সমস্যা-৩: x² − y² = c আয়তাকার হাইপারবোলা গোত্রের লম্ব ট্রাজেক্টরী নির্ণয় কর। [NUH-12, 14, 19, 20, DUHAC-17, 21, 22]",
+    "steps": [
+     {
+      "math": "x² − y² = c ··· (1)",
+      "why": "প্রদত্ত গোত্র। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2x − 2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ⇒ x − y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ, c ধ্রুবকের অন্তরজ 0। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "x + y<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 0",
+      "why": "dy/dx এর পরিবর্তে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "x dy + y dx = 0 ⇒ d(xy) = 0",
+      "why": "dy দিয়ে গুণ করা হলো। বাম পক্ষ d(xy) এর সমান।"
+     },
+     {
+      "math": "xy = a",
+      "why": "সমাকলন করে পাওয়া গেল। এটি আয়তাকার হাইপারবোলার অন্য জোট (চিত্র বইয়ে আছে)। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "x² − y² = c হাইপারবোলা গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। (ফলে অন্য একটি হাইপারবোলা গোত্র পাওয়া যায়।)",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৪",
+    "title": "সমস্যা-৪: y = mx সরলরেখা গোত্রের লম্ব ট্রাজেক্টরী নির্ণয় কর।",
+    "steps": [
+     {
+      "math": "y = mx ··· (1)",
+      "why": "মূলবিন্দুগামী সরলরেখা গোত্র।"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = m ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y = x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> ··· (3)",
+      "why": "(1) ও (2) থেকে m অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y = −x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "x dx + y dy = 0",
+      "why": "চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">2</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">2</span></span> = <span class=\"frac\"><span class=\"top\">a²</span><span class=\"bot\">2</span></span> ⇒ x² + y² = a²",
+      "why": "সমাকলন। এটি মূলবিন্দু কেন্দ্রিক বৃত্তের গোত্র। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "মূলবিন্দুগামী সব সরলরেখা y = mx কে লম্বভাবে কাটে এমন রেখাগোত্র কী, তা বের করতে হবে। (ফলে বৃত্ত গোত্র পাওয়া যায়।)",
+    "symbols": [
+     {
+      "s": "m",
+      "m": "প্রতিটি রেখার ঢাল, প্যারামিটার"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৫",
+    "title": "সমস্যা-৫: y² = 4ax প্যারাবোলা গোত্রের লম্ব ট্রাজেক্টরী নির্ণয় কর। [BSc(Pass)-2017, DUHAC-2024]",
+    "steps": [
+     {
+      "math": "y² = 4ax ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 4a ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y² = 2xy<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> ⇒ y = 2x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> ··· (3)",
+      "why": "(1) এ 4a = 2y(dy/dx) বসিয়ে a অপসারণ, তারপর y দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y = −2x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "2x dx + y dy = 0",
+      "why": "চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "x² + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">2</span></span> = <span class=\"frac\"><span class=\"top\">c²</span><span class=\"bot\">2</span></span> ⇒ 2x² + y² = c² ··· (4)",
+      "why": "সমাকলন। এটি মূলবিন্দু কেন্দ্রিক ইলিপ্স গোত্র। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "y² = 4ax প্যারাবোলা গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। (ফলে ইলিপ্স গোত্র পাওয়া যায়।)",
+    "symbols": [
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৬",
+    "title": "সমস্যা-৬: 2x² + y² = c (c অবাধ ধ্রুবক) এর উল্লম্বিক সঞ্চারপথ নির্ণয় কর। [NUH-2007, 2013]",
+    "steps": [
+     {
+      "math": "2x² + y² = c",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "4x + 2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ⇒ 2x + y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ ও 2 দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "2x − y<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 0 ⇒ 2x = y<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2x</span></span> dx = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">y</span></span> dy",
+      "why": "চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span> ln x − ln y = ln A",
+      "why": "সমাকলন (ধ্রুবক ln A)। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "√x = Ay ⇒ y² = 4ax ··· (3), 4a = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">A²</span></span>",
+      "why": "উভয় পক্ষ বর্গ করে x = A²y², অর্থাৎ y² = x/A²। এটি x অক্ষ বরাবর খোলা প্যারাবোলা গোত্র। [বেসিক-৪: রেখা চেনার রূপ]"
+     }
+    ],
+    "explain": "2x² + y² = c গোত্রের উল্লম্বিক সঞ্চারপথ বের করতে হবে। উল্লম্বিক সঞ্চারপথ মানে লম্ব ট্রাজেক্টরী।",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৭",
+    "title": "সমস্যা-৭: y = ce<sup>−2x</sup> রেখা গোত্রের লাম্বিক ট্রাজেক্টরী গোত্র নির্ণয় কর। [RUS-1986]",
+    "steps": [
+     {
+      "math": "y = ce<sup>−2x</sup> ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = −2ce<sup>−2x</sup>",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = −2y ··· (2)",
+      "why": "(1) থেকে ce⁻²ˣ = y বসিয়ে c অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "−<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = −2y",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "2y dy = dx",
+      "why": "দুই পক্ষ সাজিয়ে চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "y² = x + c",
+      "why": "সমাকলন। এটি প্যারাবোলার সমীকরণ। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "y = ce⁻²ˣ গোত্রের লাম্বিক (লম্ব) ট্রাজেক্টরী বের করতে হবে। (ফলে প্যারাবোলা পাওয়া যায়।)",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৮",
+    "title": "সমস্যা-৮: x² + 2y² = a² ইলিপ্স গোত্রের লম্ব ট্রাজেক্টরী নির্ণয় কর। [NUH-2018, RUS-1988]",
+    "steps": [
+     {
+      "math": "x² + 2y² = a² ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2x + 4y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ⇒ x + 2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ ও 2 দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "x − 2y<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 0",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">y</span></span> = 2 <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span>",
+      "why": "x dy = 2y dx কে xy দিয়ে ভাগ করা হলো।"
+     },
+     {
+      "math": "ln y = 2 ln x + ln c = ln cx²",
+      "why": "সমাকলন। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "y = cx²",
+      "why": "এটি প্যারাবোলার গোত্র, লম্ব ট্রাজেক্টরী। [বেসিক-৪: রেখা চেনার রূপ]"
+     }
+    ],
+    "explain": "x² + 2y² = a² ইলিপ্স গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। (ফলে y = cx² ধরনের প্যারাবোলা পাওয়া যায়।)",
+    "symbols": [
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৯",
+    "title": "সমস্যা-৯: x² + y² = 2ay বৃত্তগোত্রের লম্ব ট্রাজেক্টরী নির্ণয় কর। [NUH-2009, 2017, 2021, DUHAC-2020, BSc(Pass)-2018]",
+    "steps": [
+     {
+      "math": "x² + y² = 2ay ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2x + 2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 2a<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "2xy = (x² − y²)<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> ··· (2)",
+      "why": "(1) থেকে 2a = (x²+y²)/y বসিয়ে a অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "2xy = (y² − x²)<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">y² − x²</span><span class=\"bot\">2xy</span></span>",
+      "why": "সমীকরণটি সমমাত্রিক। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     },
+     {
+      "math": "y = vx: v + x<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">v² − 1</span><span class=\"bot\">2v</span></span>",
+      "why": "y = vx বসালে dy/dx = v + x dv/dx। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     },
+     {
+      "math": "x<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">v² − 1</span><span class=\"bot\">2v</span></span> − v = −<span class=\"frac\"><span class=\"top\">v² + 1</span><span class=\"bot\">2v</span></span>",
+      "why": "v বাঁ দিকে সরিয়ে সরল। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">2v</span><span class=\"bot\">1 + v²</span></span> dv + <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span> = 0",
+      "why": "চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln(1 + v²) + ln x = ln c ⇒ (1 + v²)x = c",
+      "why": "সমাকলন। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "x² + y² = cx",
+      "why": "v = y/x বসানো হলো। এটিই লম্ব ট্রাজেক্টরী। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     }
+    ],
+    "explain": "x² + y² = 2ay বৃত্তগোত্রের কেন্দ্র y অক্ষে (0, a), ব্যাসার্ধ a। এর লম্ব ট্রাজেক্টরী বের করতে হবে। সমীকরণটি সমমাত্রিক হয়ে যায়, তাই y = vx বসাতে হবে।",
+    "symbols": [
+     {
+      "s": "a",
+      "m": "প্যারামিটার, কেন্দ্র (0, a) ও ব্যাসার্ধ a"
+     },
+     {
+      "s": "v",
+      "m": "y/x, সমমাত্রিক সমীকরণ সমাধানের জন্য বসানো চলক"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১০",
+    "title": "সমস্যা-১০: x² + y² = cx (c অবাধ ধ্রুবক) এর উল্লম্বিক সঞ্চারপথ নির্ণয় কর। [NUH-2006, 2013, 2023, 2025, DUHAC-2019]",
+    "steps": [
+     {
+      "math": "x² + y² = cx ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x² + y²</span><span class=\"bot\">x</span></span> = c",
+      "why": "c আলাদা করা হলো।"
+     },
+     {
+      "math": "x² − y² + 2xy<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+      "why": "x এর সাপেক্ষে ভাগফল সূত্রে অন্তরীকরণ করে সরল। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "x² − y² − 2xy<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = 0",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">2xy dx − x² dy</span><span class=\"bot\">y²</span></span> + dy = 0",
+      "why": "dy দিয়ে গুণ করে y² দিয়ে ভাগ।"
+     },
+     {
+      "math": "d(<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">y</span></span>) + dy = 0",
+      "why": "প্রথম পদটি x²/y এর পূর্ণ অন্তরক।"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">y</span></span> + y = k ⇒ x² + y² = ky ··· (2)",
+      "why": "সমাকলন করে y দিয়ে গুণ। এটি (1) এর উল্লম্বিক সঞ্চারপথ। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     }
+    ],
+    "explain": "x² + y² = cx গোত্রের কেন্দ্র x অক্ষে (c/2, 0)। এর উল্লম্বিক সঞ্চারপথ (লম্ব ট্রাজেক্টরী) বের করতে হবে।",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "প্যারামিটার, কেন্দ্র (c/2, 0)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১১",
+    "title": "সমস্যা-১১: y² = 4a(x + a) প্যারাবোলা গোত্রের লম্ব ট্রাজেক্টরী গোত্র নির্ণয় কর। [NUH-1995, DUHAC-2018]",
+    "steps": [
+     {
+      "math": "y² = 4a(x + a) = 4ax + 4a² ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "2y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 4a ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y² = 2xy<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y²(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)² ⇒ y = 2x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)² ··· (3)",
+      "why": "(2) থেকে a = (y/2)(dy/dx) বসিয়ে a অপসারণ, তারপর y দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "y = −2x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> + y(<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>)²",
+      "why": "dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "y(<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span>)² = 2x<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> + y ··· (4)",
+      "why": "পদ সাজানো।"
+     },
+     {
+      "math": "y = 2x<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> + y(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)² ··· (5)",
+      "why": "(4) এর উভয় পক্ষকে (dy/dx)² দিয়ে গুণ করা হলো।"
+     },
+     {
+      "math": "(5) ≡ (3)",
+      "why": "(3) ও (5) একই অন্তরক সমীকরণ। তাই প্যারাবোলা গোত্রের লম্ব ট্রাজেক্টরী ঐ একই রেখা গোত্র (self-orthogonal)। [বেসিক-৪: রেখা চেনার রূপ] [বেসিক-৯: self-orthogonal]"
+     }
+    ],
+    "explain": "y² = 4a(x + a) প্যারাবোলা গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। (দেখা যাবে লম্ব ট্রাজেক্টরীর অন্তরক সমীকরণ একই, অর্থাৎ গোত্রটি নিজেই নিজের লম্ব ট্রাজেক্টরী।)",
+    "symbols": [
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১২",
+    "title": "সমস্যা-১২: <span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">a² + λ</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">b² + λ</span></span> = 1 রেখা গোত্রের লম্ব ট্রাজেক্টরী গোত্র নির্ণয় কর, যেখানে λ অবাধ ধ্রুবক। [NUH-1995, 2011]",
+    "steps": [
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">a² + λ</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">b² + λ</span></span> = 1 ··· (1)",
+      "why": "প্রদত্ত সমীকরণ (সমফোকাস কনিক)। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">2x</span><span class=\"bot\">a² + λ</span></span> + <span class=\"frac\"><span class=\"top\">2y</span><span class=\"bot\">b² + λ</span></span><span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0 ⇒ (b² + λ)x + (a² + λ)y<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = 0",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ ও সাজানো। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "λ = −<span class=\"frac\"><span class=\"top\">b²x + a²y dy/dx</span><span class=\"bot\">x + y dy/dx</span></span>",
+      "why": "λ এর জন্য সমাধান।"
+     },
+     {
+      "math": "a² + λ = <span class=\"frac\"><span class=\"top\">(a² − b²)x</span><span class=\"bot\">x + y dy/dx</span></span>, b² + λ = −<span class=\"frac\"><span class=\"top\">(a² − b²)y dy/dx</span><span class=\"bot\">x + y dy/dx</span></span>",
+      "why": "λ এর মান বসিয়ে সরল।"
+     },
+     {
+      "math": "x² − y² + xy(<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> − <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">dy/dx</span></span>) = a² − b² ··· (2)",
+      "why": "এই মানগুলো (1) এ বসিয়ে a² + λ ও b² + λ অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "x² − y² + xy(−<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">dy/dx</span></span> + <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>) = a² − b² ··· (3)",
+      "why": "(2) এ dy/dx এর স্থলে −dx/dy বসানো হলো। [বেসিক-৩: ঢাল ও লম্বতা]"
+     },
+     {
+      "math": "(3) ≡ (2)",
+      "why": "(2) ও (3) একই অন্তরক সমীকরণ। তাই এই কনিক গোত্র নিজেই নিজের লম্ব ট্রাজেক্টরী গোত্র। [বেসিক-৯: self-orthogonal]"
+     }
+    ],
+    "explain": "x²/(a² + λ) + y²/(b² + λ) = 1 গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। (দেখা যাবে গোত্রটি নিজেই নিজের লম্ব ট্রাজেক্টরী।)",
+    "symbols": [
+     {
+      "s": "a, b",
+      "m": "স্থির ধ্রুবক"
+     },
+     {
+      "s": "λ",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক), এটি সরাতে হবে"
+     },
+     {
+      "s": "dy/dx",
+      "m": "গোত্রের ঢাল"
+     },
+     {
+      "s": "−dx/dy",
+      "m": "লম্ব ট্রাজেক্টরীতে dy/dx এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৩",
+    "title": "সমস্যা-১৩: দেখাও যে, <span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">c</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">c − λ</span></span> = 1 দ্বারা নির্দেশিত কণিক সমূহ নিজেই নিজের লম্বপথ জোট (c অবাধ ধ্রুবক, λ ধ্রুবক সংখ্যা)। [NUH-2016, BSc(Pass)-2006, 2020]",
+    "steps": [
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">c</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">c − λ</span></span> = 1 ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">2x</span><span class=\"bot\">c</span></span> + <span class=\"frac\"><span class=\"top\">2y</span><span class=\"bot\">c − λ</span></span> p = 0, p = <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "1 + <span class=\"frac\"><span class=\"top\">yp</span><span class=\"bot\">x</span></span> = <span class=\"frac\"><span class=\"top\">λ</span><span class=\"bot\">c</span></span>",
+      "why": "x/c = −(y/(c−λ))p থেকে 1 − λ/c = −yp/x।"
+     },
+     {
+      "math": "c = <span class=\"frac\"><span class=\"top\">λx</span><span class=\"bot\">x + yp</span></span>, c − λ = −<span class=\"frac\"><span class=\"top\">λyp</span><span class=\"bot\">x + yp</span></span>",
+      "why": "c ও c − λ এর মান নির্ণয়।"
+     },
+     {
+      "math": "(x + yp)(xp − y) = λp ··· (2)",
+      "why": "c ও c − λ এর মান (1) এ বসিয়ে সরল করা হলো।"
+     },
+     {
+      "math": "(x − <span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">p</span></span>)(−<span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">p</span></span> − y) = −<span class=\"frac\"><span class=\"top\">λ</span><span class=\"bot\">p</span></span>",
+      "why": "(2) এ p এর স্থলে −1/p বসানো হলো।"
+     },
+     {
+      "math": "(xp − y)(x + yp) = λp",
+      "why": "সরল করলে হুবহু (2) পাওয়া যায়। তাই প্রদত্ত সমীকরণ নিজেই নিজের লম্ব পথ জোট। [বেসিক-৯: self-orthogonal]"
+     }
+    ],
+    "explain": "দেখাতে হবে x²/c + y²/(c − λ) = 1 গোত্রটি নিজেই নিজের লম্বপথ জোট। অর্থাৎ গোত্রের অন্তরক সমীকরণে p এর বদলে −1/p বসালেও সমীকরণ একই থাকে।",
+    "symbols": [
+     {
+      "s": "c",
+      "m": "অবাধ ধ্রুবক (প্যারামিটার)"
+     },
+     {
+      "s": "λ",
+      "m": "নির্দিষ্ট ধ্রুবক সংখ্যা"
+     },
+     {
+      "s": "p",
+      "m": "dy/dx এর সংক্ষিপ্ত রূপ"
+     },
+     {
+      "s": "−1/p",
+      "m": "লম্ব ট্রাজেক্টরীতে p এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৪",
+    "title": "সমস্যা-১৪: সমকেন্দ্রিক বৃত্ত গোত্র x² + y² = c² এর 45° ট্রাজেক্টরী নির্ণয় কর।",
+    "steps": [
+     {
+      "math": "x² + y² = c² ··· (1)",
+      "why": "প্রদত্ত রেখা গোত্র। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">−x</span><span class=\"bot\">y</span></span> = f(x, y) ··· (2)",
+      "why": "x এর সাপেক্ষে অন্তরীকরণ (2x + 2y dy/dx = 0)। [বেসিক-২: অন্তরক সমীকরণ গঠন]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">f + tan 45°</span><span class=\"bot\">1 − f tan 45°</span></span> = <span class=\"frac\"><span class=\"top\">−x/y + 1</span><span class=\"bot\">1 + x/y</span></span> = <span class=\"frac\"><span class=\"top\">y − x</span><span class=\"bot\">y + x</span></span> ··· (3)",
+      "why": "α = 45° এর জন্য f(x, y) এর স্থলে সূত্র বসানো হলো। [বেসিক-৮: α-ট্রাজেক্টরী]"
+     },
+     {
+      "math": "y = vx ⇒ <span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span> = v + x<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dx</span></span> ··· (4)",
+      "why": "সমমাত্রিক সমীকরণ, তাই y = vx প্রতিস্থাপন। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     },
+     {
+      "math": "x<span class=\"frac\"><span class=\"top\">dv</span><span class=\"bot\">dx</span></span> = <span class=\"frac\"><span class=\"top\">v − 1</span><span class=\"bot\">v + 1</span></span> − v = −<span class=\"frac\"><span class=\"top\">v² + 1</span><span class=\"bot\">v + 1</span></span>",
+      "why": "(3) ও (4) থেকে v বাঁ দিকে সরিয়ে সরল। [বেসিক-৭: সমমাত্রিক সমীকরণ]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">(v + 1) dv</span><span class=\"bot\">v² + 1</span></span> = −<span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">x</span></span>",
+      "why": "চলক পৃথক। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">2v dv</span><span class=\"bot\">v² + 1</span></span> + <span class=\"frac\"><span class=\"top\">2 dv</span><span class=\"bot\">v² + 1</span></span> + <span class=\"frac\"><span class=\"top\">2 dx</span><span class=\"bot\">x</span></span> = 0",
+      "why": "পদ ভেঙে দুই দিয়ে গুণ করা হলো।"
+     },
+     {
+      "math": "ln(v² + 1) + 2 tan<sup>−1</sup>v + 2 ln x = c",
+      "why": "সমাকলন। [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln(x² + y²) + 2 tan<sup>−1</sup><span class=\"frac\"><span class=\"top\">y</span><span class=\"bot\">x</span></span> = c",
+      "why": "v = y/x বসানো হলো। এটিই 45° ট্রাজেক্টরী। [বেসিক-৭: সমমাত্রিক সমীকরণ] [বেসিক-৮: α-ট্রাজেক্টরী]"
+     }
+    ],
+    "explain": "x² + y² = c² বৃত্ত গোত্রকে 45° কোণে কাটে এমন রেখাগোত্র বের করতে হবে। কোণ লম্ব নয়, তাই −dx/dy নয়, কোণের সূত্র লাগবে।",
+    "symbols": [
+     {
+      "s": "α = 45°",
+      "m": "ট্রাজেক্টরী ও গোত্রের ছেদ কোণ"
+     },
+     {
+      "s": "tan 45° = 1",
+      "m": "সূত্রে বসানোর মান"
+     },
+     {
+      "s": "c",
+      "m": "বৃত্তের ব্যাসার্ধ (প্যারামিটার)"
+     },
+     {
+      "s": "f(x, y)",
+      "m": "গোত্রের ঢাল dy/dx = −x/y"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৫",
+    "title": "সমস্যা-১৫: r = a cos θ রেখা গোত্রের লম্ব ট্রাজেক্টরী গোত্র নির্ণয় কর। [BSc(Pass)-2010, 2019, DUHAC-2021]",
+    "steps": [
+     {
+      "math": "r = a cos θ ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = −a sin θ ··· (2)",
+      "why": "θ এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = −r tan θ ··· (3)",
+      "why": "(1) ও (2) থেকে a অপসারণ (a = r/cos θ)। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "−r² <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span> = −r tan θ",
+      "why": "(3) এ dr/dθ এর স্থলে −r² dθ/dr বসানো হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">r</span></span> = cot θ dθ",
+      "why": "চলক পৃথক। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln r = ln sin θ + ln c",
+      "why": "সমাকলন। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "r = c sin θ",
+      "why": "এটিই লম্ব ট্রাজেক্টরী গোত্র। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     }
+    ],
+    "explain": "r = a cos θ গোত্র পোলার সমীকরণে দেওয়া। θ এর সাপেক্ষে অন্তরীকরণ করে a সরাও, তারপর dr/dθ এর জায়গায় −r² dθ/dr বসিয়ে লম্ব ট্রাজেক্টরী বের করো।",
+    "symbols": [
+     {
+      "s": "r",
+      "m": "মূলবিন্দু থেকে দূরত্ব"
+     },
+     {
+      "s": "θ",
+      "m": "x অক্ষের সঙ্গে কোণ"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "−r² dθ/dr",
+      "m": "পোলার স্থানাঙ্কে dr/dθ এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৬",
+    "title": "সমস্যা-১৬: r = a(1 + cos θ) রেখার লম্ব ট্রাজেক্টরী নির্ণয় কর। [NUH-2011]",
+    "steps": [
+     {
+      "math": "r = a(1 + cos θ) ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = −a sin θ ··· (2)",
+      "why": "θ এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = −r <span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 + cos θ</span></span> ··· (3)",
+      "why": "(1) ও (2) থেকে a অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "−r² <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span> = −r <span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 + cos θ</span></span>",
+      "why": "dr/dθ এর স্থলে −r² dθ/dr বসানো হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">r</span></span> = <span class=\"frac\"><span class=\"top\">1 + cos θ</span><span class=\"bot\">sin θ</span></span> dθ = <span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 − cos θ</span></span> dθ",
+      "why": "লব ও হরকে (1 − cos θ) দিয়ে গুণ করা হলো (sin²θ = 1 − cos²θ)। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "ln r = ln(1 − cos θ) + ln c",
+      "why": "সমাকলন। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "r = c(1 − cos θ)",
+      "why": "এটিই লম্ব ট্রাজেক্টরী গোত্র। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     }
+    ],
+    "explain": "r = a(1 + cos θ) কার্ডিওয়েড গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। পদ্ধতি পোলার নিয়মের মতোই।",
+    "symbols": [
+     {
+      "s": "r",
+      "m": "মূলবিন্দু থেকে দূরত্ব"
+     },
+     {
+      "s": "θ",
+      "m": "x অক্ষের সঙ্গে কোণ"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "−r² dθ/dr",
+      "m": "পোলার স্থানাঙ্কে dr/dθ এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৭",
+    "title": "সমস্যা-১৭: r = a(1 − cos θ) কার্ডিওয়েডের লম্ব পথ জোট নির্ণয় কর। [NUH-2005, 2015, 2019, 2022, BSc(Pass)-2023]",
+    "steps": [
+     {
+      "math": "r = a(1 − cos θ) ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = a sin θ ··· (2)",
+      "why": "θ এর সাপেক্ষে অন্তরীকরণ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = r · <span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 − cos θ</span></span> ··· (3)",
+      "why": "(1) ও (2) থেকে a অপসারণ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "−r² <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span> = <span class=\"frac\"><span class=\"top\">r sin θ(1 + cos θ)</span><span class=\"bot\">1 − cos²θ</span></span> = <span class=\"frac\"><span class=\"top\">r(1 + cos θ)</span><span class=\"bot\">sin θ</span></span>",
+      "why": "dr/dθ এর স্থলে −r² dθ/dr বসিয়ে লব-হরকে (1 + cos θ) দিয়ে গুণ করা হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">r</span></span> = −<span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 + cos θ</span></span> dθ",
+      "why": "চলক পৃথক করে সরল। (বইয়ে চিহ্ন সরাসরি অন্তরীকরণ ফলের সঙ্গে মেলানো আছে।) [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln r = ln(1 + cos θ) + ln c",
+      "why": "সমাকলন (∫ sinθ/(1+cosθ) dθ = −ln(1+cosθ), চিহ্ন মিলিয়ে বই এই ফল দিয়েছে)। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "r = c(1 + cos θ)",
+      "why": "এটিই লম্ব ট্রাজেক্টরী গোত্র। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     }
+    ],
+    "explain": "r = a(1 − cos θ) কার্ডিওয়েড গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। পদ্ধতি পোলার নিয়মের মতোই।",
+    "symbols": [
+     {
+      "s": "r",
+      "m": "মূলবিন্দু থেকে দূরত্ব"
+     },
+     {
+      "s": "θ",
+      "m": "x অক্ষের সঙ্গে কোণ"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "−r² dθ/dr",
+      "m": "পোলার স্থানাঙ্কে dr/dθ এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৮",
+    "title": "সমস্যা-১৮: r = <span class=\"frac\"><span class=\"top\">2a</span><span class=\"bot\">1 + cos θ</span></span> দ্বারা নির্দেশিত রেখা গোত্রের লম্ব পথজোট নির্ণয় কর। [NUH(NM)-2008, BSc(Pass)-2016]",
+    "steps": [
+     {
+      "math": "r = <span class=\"frac\"><span class=\"top\">2a</span><span class=\"bot\">1 + cos θ</span></span> ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "ln r = ln 2a − ln(1 + cos θ)",
+      "why": "উভয় পাশে ln নেওয়া হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">r</span></span><span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = <span class=\"frac\"><span class=\"top\">sin θ</span><span class=\"bot\">1 + cos θ</span></span>",
+      "why": "θ এর সাপেক্ষে অন্তরীকরণ। a ধ্রুবক হওয়ায় ln 2a এর অন্তরজ 0। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">r</span></span><span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = <span class=\"frac\"><span class=\"top\">2 sin(θ/2) cos(θ/2)</span><span class=\"bot\">2 cos²(θ/2)</span></span> = tan <span class=\"frac\"><span class=\"top\">θ</span><span class=\"bot\">2</span></span> ··· (2)",
+      "why": "দ্বিগুণ কোণের সূত্র: sinθ = 2sin(θ/2)cos(θ/2), 1 + cosθ = 2cos²(θ/2)। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "−r <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span> = tan <span class=\"frac\"><span class=\"top\">θ</span><span class=\"bot\">2</span></span>",
+      "why": "(2) এ dr/dθ এর স্থলে −r² dθ/dr বসানো হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">r</span></span> = −cot <span class=\"frac\"><span class=\"top\">θ</span><span class=\"bot\">2</span></span> dθ",
+      "why": "চলক পৃথক। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln r = −2 ln sin <span class=\"frac\"><span class=\"top\">θ</span><span class=\"bot\">2</span></span> + ln c",
+      "why": "সমাকলন (∫cot(θ/2)dθ = 2 ln sin(θ/2))। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "r = <span class=\"frac\"><span class=\"top\">c</span><span class=\"bot\">sin²(θ/2)</span></span> = <span class=\"frac\"><span class=\"top\">2c</span><span class=\"bot\">1 − cos θ</span></span>",
+      "why": "2sin²(θ/2) = 1 − cosθ, তাই ধ্রুবক সরল করে এই রূপ। এটিই লম্বপথ জোট। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     }
+    ],
+    "explain": "r = 2a/(1 + cos θ) গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। আগে দুই পাশে ln নিয়ে অন্তরীকরণ করলে a সহজে সরে যায়।",
+    "symbols": [
+     {
+      "s": "r",
+      "m": "মূলবিন্দু থেকে দূরত্ব"
+     },
+     {
+      "s": "θ",
+      "m": "x অক্ষের সঙ্গে কোণ"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "−r² dθ/dr",
+      "m": "পোলার স্থানাঙ্কে dr/dθ এর জায়গায় বসে"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৯",
+    "title": "সমস্যা-১৯: rⁿ = aⁿ cos nθ রেখার লম্ব ট্রাজেক্টরী গোত্র নির্ণয় কর। [NUH-20, 24, BSc(Pass)-21, 24]",
+    "steps": [
+     {
+      "math": "rⁿ = aⁿ cos nθ ··· (1)",
+      "why": "প্রদত্ত সমীকরণ। [বেসিক-১: রেখাগোত্র ও ট্রাজেক্টরী] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "n ln r = n ln a + ln cos nθ",
+      "why": "উভয় পক্ষে ln নেওয়া হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">r</span></span><span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">dθ</span></span> = −tan nθ ··· (2)",
+      "why": "θ এর সাপেক্ষে অন্তরীকরণ করে n দিয়ে ভাগ। [বেসিক-২: অন্তরক সমীকরণ গঠন] [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">r</span></span>(−r² <span class=\"frac\"><span class=\"top\">dθ</span><span class=\"bot\">dr</span></span>) = −tan nθ",
+      "why": "(2) এ dr/dθ এর স্থলে −r² dθ/dr বসানো হলো। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">dr</span><span class=\"bot\">r</span></span> = cot nθ dθ",
+      "why": "চলক পৃথক। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "ln r = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">n</span></span> ln sin nθ + ln c",
+      "why": "সমাকলন। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব] [বেসিক-৬: চলক পৃথক ও সমাকলন সূত্র]"
+     },
+     {
+      "math": "rⁿ = cⁿ sin nθ",
+      "why": "উভয় পক্ষে n গুণ করে ln সরানো হলো। এটিই লম্ব ট্রাজেক্টরী গোত্র। [বেসিক-৫: পোলার স্থানাঙ্কে লম্ব]"
+     }
+    ],
+    "explain": "rⁿ = aⁿ cos nθ গোত্রের লম্ব ট্রাজেক্টরী বের করতে হবে। আগে দুই পাশে ln নিয়ে অন্তরীকরণ করলে a সহজে সরে যায়।",
+    "symbols": [
+     {
+      "s": "r",
+      "m": "মূলবিন্দু থেকে দূরত্ব"
+     },
+     {
+      "s": "θ",
+      "m": "x অক্ষের সঙ্গে কোণ"
+     },
+     {
+      "s": "a",
+      "m": "প্যারামিটার (অবাধ ধ্রুবক)"
+     },
+     {
+      "s": "n",
+      "m": "ধ্রুবক সংখ্যা"
+     },
+     {
+      "s": "−r² dθ/dr",
+      "m": "পোলার স্থানাঙ্কে dr/dθ এর জায়গায় বসে"
+     }
+    ]
+   }
+  ]
+ }
+}
