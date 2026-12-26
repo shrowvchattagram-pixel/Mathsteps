@@ -244,6 +244,203 @@ function loadChapter(entry,p){
   var key="mathsteps_ch_"+entry.id,cached=loadCache(key),my=++tok;
   chap=entry;saveSel();renderChapters();
   CH=null;tabs.innerHTML="";statusEl.textContent="";
+  out.innerHTML='<div class="err">অধ্যায় লোড হচ্ছে...</div>';
+  // একই নামের .html ফাইল থাকলে সেটাই অ্যাপের ভেতরে দেখানো হবে
+  var page=entry.file.replace(/\.json$/i,".html");
+  fetch(page+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok},function(){return false})
+    .then(function(has){
+      if(my!==tok)return;
+      if(has)showPage(page);else loadJson(entry,p,key,cached,my);
+    });
+}
+function showPage(src){
+  out.innerHTML="";
+  var f=document.createElement("iframe");
+  f.src=src;f.title="অধ্যায়";
+  f.style.cssText="width:100%;height:88vh;border:1px solid #ddd;border-radius:12px;background:#fff";
+  out.appendChild(f);
+  f.scrollIntoView();
+}
+function loadJson(entry,p,key,cached,my){
+  fetch(entry.file+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+    .then(function(d){if(my!==tok)return;saveCache(key,d);showChapter(entry,d,"সর্বশেষ ডেটা",p)})
+    .catch(function(){
+      if(my!==tok)return;
+      if(cached){showChapter(entry,cached,"অফলাইন (সেভ করা ডেটা)",p)}
+      else{out.innerHTML='<div class="err">অধ্যায়টি লোড হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।</div>'}
+    });
+}
+
+function renderCourses(){
+  coursesEl.innerHTML="";
+  INDEX.courses.forEach(function(c){
+    var b=mk("button","chip"+(course&&course.id===c.id?" on":""),c.name);
+    b.onclick=function(){selectCourse(c.id)};
+    coursesEl.appendChild(b);
+  });
+}
+
+function renderChapters(){
+  chaptersEl.innerHTML="";
+  if(!course)return;
+  var q=norm(qEl.value),n=0;
+  course.chapters.forEach(function(c){
+    if(q&&chKey(c).indexOf(q)<0)return;
+    n++;
+    var b=mk("button","chip"+(chap&&chap.id===c.id?" on":""),chLabel(c));
+    b.onclick=function(){loadChapter(c,0)};
+    chaptersEl.appendChild(b);
+  });
+  if(!n)chaptersEl.appendChild(mk("span","note","কোনো অধ্যায় পাওয়া যায়নি"));
+}
+
+function selectCourse(id,chapId,p){
+  course=null;
+  INDEX.courses.forEach(function(c){if(c.id===id)course=c});
+  if(!course)course=INDEX.courses[0];
+  qEl.value="";
+  var entry=course.chapters[0];
+  course.chapters.forEach(function(c){if(c.id===chapId)entry=c});
+  renderCourses();
+  if(entry)loadChapter(entry,p||0);
+  else{chap=null;renderChapters()}
+}
+
+function begin(idx,fromCache){
+  INDEX=idx;
+  var s=loadSel();
+  selectCourse(s.c,s.h,s.p);
+}
+
+function start(){
+  var cached=loadCache(INDEX_KEY);
+  fetch(INDEX_URL+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+    .then(function(d){saveCache(INDEX_KEY,d);begin(d)})
+    .catch(function(){
+      if(cached){begin(cached)}
+      else{out.innerHTML='<div class="err">ডেটা লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</div>'}
+    });
+}
+
+qEl.oninput=renderChapters;
+
+$("openAll").onclick=function(){
+  document.querySelectorAll(".step:not(.info)").forEach(function(el){
+    el.classList.add("open");el.querySelector(".row").setAttribute("aria-expanded","true");
+  });
+};
+$("closeAll").onclick=function(){
+  document.querySelectorAll(".step:not(.info)").forEach(function(el){
+    el.classList.remove("open");el.querySelector(".row").setAttribute("aria-expanded","false");
+  });
+};
+$("prevBtn").onclick=function(){pickProblem(pi-1)};
+$("nextBtn").onclick=function(){pickProblem(pi+1)};
+
+start();
+
+// ওপেনিং স্ক্রিন সরানো: ডেটা এলে বা সর্বোচ্চ ৩ সেকেন্ড পর
+(function(){var t0=Date.now(),sp=document.getElementById("splash"),done=false;
+function hide(){if(done)return;done=true;var w=Math.max(0,1100-(Date.now()-t0));setTimeout(function(){sp.classList.add("hide");setTimeout(function(){sp.remove()},600)},w)}
+setTimeout(hide,3000);
+try{new MutationObserver(function(){if(document.getElementById("out").children.length)hide()}).observe(document.getElementById("out"),{childList:true})}catch(e){}})();
+</script>
+</body>
+</html>
+f(typeof sm==="string"){txt(w,"",sm);return}
+  if(sm.steps&&sm.steps.length){
+    txt(w,"sm-h","ধাপগুলো এক নজরে");
+    var ol=mk("ol");
+    sm.steps.forEach(function(t){var li=mk("li");li.appendChild(document.createTextNode(t));ol.appendChild(li)});
+    w.appendChild(ol);
+  }
+  if(sm.method){txt(w,"sm-h","পদ্ধতি");txt(w,"",sm.method)}
+  if(sm.similar&&sm.similar.length){
+    txt(w,"sm-h","একই ধরনের সমস্যা");
+    var ul=mk("ul");
+    sm.similar.forEach(function(x){var li=mk("li");li.appendChild(document.createTextNode(x.label+": "+x.note));ul.appendChild(li)});
+    w.appendChild(ul);
+  }
+  if(sm.tip){txt(w,"sm-h","সতর্কতা");txt(w,"",sm.tip)}
+}
+function renderProblem(p){
+  out.innerHTML="";
+  out.appendChild(mk("div","title",p.title));
+  var plan=p.plan||(p.summary&&p.summary.steps)||[];
+  if(p.explain||plan.length){
+    info("q","?","প্রশ্নের ব্যাখ্যা ও ধাপ",function(w){
+      if(p.explain){var a=mk("div");a.innerHTML=p.explain;w.appendChild(a)}
+      if(plan.length){
+        txt(w,"sm-h","কাজ হবে এই ধাপে");
+        var ol=mk("ol");
+        plan.forEach(function(t){var li=mk("li");li.appendChild(document.createTextNode(t));ol.appendChild(li)});
+        w.appendChild(ol);
+      }
+      txt(w,"hint","না বুঝলে নিচের যেকোনো ধাপে ট্যাপ করে একটু সামনের ব্যাখ্যা দেখো।");
+    });
+  }
+  if(p.symbols&&p.symbols.length){
+    info("sy","অ","অক্ষর পরিচিতি",function(w){
+      p.symbols.forEach(function(x){
+        var r=mk("div","sy-row");
+        r.appendChild(mk("span","sy-s",x.s));
+        r.appendChild(mk("span","sy-m",x.m));
+        w.appendChild(r);
+      });
+    });
+  }
+  p.steps.forEach(function(s,i){
+    var box=mk("div","step"),b=mk("button","row");
+    b.setAttribute("aria-expanded","false");
+    b.appendChild(mk("span","n",String(i+1)));
+    b.appendChild(mk("span","m",s.math));
+    b.appendChild(mk("span","chev","›"));
+    var w=mk("div","why");
+    w.appendChild(mk("b",null,"ব্যাখ্যা: "));
+    var wt=mk("span",null,s.why);w.appendChild(wt);
+    b.onclick=function(){
+      var o=box.classList.toggle("open");
+      b.setAttribute("aria-expanded",o);
+    };
+    box.appendChild(b);box.appendChild(w);out.appendChild(box);
+  });
+  if(p.summary){
+    info("sm","স","সারসংক্ষেপ",function(w){fillSummary(w,p.summary)});
+  }
+}
+
+function pickProblem(i){
+  if(!CH)return;
+  var ps=CH.problems;
+  if(i<0)i=ps.length-1;
+  if(i>=ps.length)i=0;
+  pi=i;saveSel();
+  [].forEach.call(tabs.children,function(t,k){t.classList.toggle("on",k===i)});
+  renderProblem(ps[i]);
+  window.scrollTo(0,0);
+}
+
+function showChapter(entry,d,msg,p){
+  chap=entry;CH=d.chapter;
+  renderChapters();
+  tabs.innerHTML="";
+  CH.problems.forEach(function(pr,i){
+    var t=mk("button","tab",pr.label);
+    t.onclick=function(){pickProblem(i)};
+    tabs.appendChild(t);
+  });
+  if(!(p>=0&&p<CH.problems.length))p=0;
+  pickProblem(p);
+  statusEl.textContent=msg+" · আপডেট: "+(d.updated||"")+" · সমস্যা "+CH.problems.length+"টি";
+}
+
+function loadChapter(entry,p){
+  var key="mathsteps_ch_"+entry.id,cached=loadCache(key),my=++tok;
+  chap=entry;saveSel();renderChapters();
+  CH=null;tabs.innerHTML="";statusEl.textContent="";
   if(/\.html$/i.test(entry.file)){
     out.innerHTML="";
     var a=mk("a","chip on","অধ্যায়টি খুলুন →");
