@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "courses": [
+  {
+   "id": "advcalc",
+   "name": "Advanced Calculus",
+   "chapters": [
+    {
+     "id": "advcalc-2A",
+     "number": "2A",
+     "title": "বক্রতা (Curvature)",
+     "file": "advcalc/advcalc-2A.json"
+    }
+   ]
+  },
+  {
+   "id": "ode",
+   "name": "ODE",
+   "chapters": [
+    {
+     "id": "ode-1",
+     "number": 1,
+     "title": "সাধারণ অন্তরক সমীকরণ গঠন",
+     "file": "ode/ode-1.json"
+    },
+    {
+     "id": "ode-6",
+     "number": 6,
+     "title": "প্রথম ক্রমের অন্তরক সমীকরণের মডেলিং",
+     "file": "ode/ode-6.json"
+    },
+    {
+     "id": "ode-7",
+     "number": 7,
+     "title": "ট্রাজেক্টরী",
+     "file": "ode/ode-7.json"
+    }
+   ]
+  }
+ ]
+}
