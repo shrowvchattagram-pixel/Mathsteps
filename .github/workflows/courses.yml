@@ -2,7 +2,7 @@ name: Update courses.json
 on:
   push:
     branches: [main]
-    paths: ['*/*.json', '.github/workflows/courses.yml']
+    paths: ['*/*.json', '*/*.html', '.github/workflows/courses.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,14 +24,21 @@ jobs:
               old = {'courses': []}
           NAMES = {'advcalc': 'Advanced Calculus'}
           courses = {c['id']: {'id': c['id'], 'name': c['name'], 'chapters': []} for c in old['courses']}
-          for path in glob.glob('*/*.json'):
+          for path in sorted(glob.glob('*/*.json')) + sorted(glob.glob('*/*.html')):
               folder, name = path.split('/')
-              m = re.fullmatch(re.escape(folder) + r'-(\d+)([A-Z]?)\.json', name)
+              m = re.fullmatch(re.escape(folder) + r'-(\d+)([A-Z]?)\.(json|html)', name)
               if not m:
                   continue
-              title = json.load(open(path, encoding='utf-8-sig'))['chapter']['title']
+              if m[3] == 'html':
+                  page = open(path, encoding='utf-8-sig').read()
+                  t = re.search(r'<title>(.*?)</title>', page, re.S)
+                  title = t[1].split('—')[0].strip() if t else name
+                  title = re.sub(r'^Chapter[-\s]*\w+\s*:\s*', '', title)
+              else:
+                  title = json.load(open(path, encoding='utf-8-sig'))['chapter']['title']
               title = re.sub(r'^.*?অধ্যায়\s*[০-৯0-9]+[A-Z]?\s*[:ঃ]\s*', '', title)
               course = courses.setdefault(folder, {'id': folder, 'name': NAMES.get(folder, folder.upper()), 'chapters': []})
+              course['chapters'][:] = [x for x in course['chapters'] if x['id'] != name[:-5]]
               course['chapters'].append({'id': name[:-5], 'number': m[1] + m[2] if m[2] else int(m[1]), 'title': title, 'file': path})
           result = [c for c in courses.values() if c['chapters']]
           for c in result:
