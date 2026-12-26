@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "updated": "2026-12-26",
+ "chapter": {
+  "id": "advcalc-2A",
+  "title": "Advanced Calculus — অধ্যায় 2A: বক্রতা (Curvature)",
+  "problems": [
+   {
+    "label": "বেসিক",
+    "title": "বেসিক: বক্রতা",
+    "page": "advcalc/advcalc-2A.html",
+    "steps": []
+   },
+   {
+    "label": "সমস্যা-১",
+    "title": "সমস্যা-১: s = 8a sin²(ψ/2) এর (s, ψ) বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "ρ = |<span class=\"frac\"><span class=\"top\">ds</span><span class=\"bot\">dψ</span></span>|",
+      "why": "সমীকরণটি s ও ψ দিয়ে লেখা (স্বকীয়), তাই ψ-এর সাপেক্ষে একবার অন্তরীকরণই যথেষ্ট।"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">ds</span><span class=\"bot\">dψ</span></span> = 8a·2 sin(ψ/2) cos(ψ/2)·½",
+      "why": "চেইন রুল: আগে বর্গ, তারপর sin, শেষে ψ/2 এর অন্তরজ।"
+     },
+     {
+      "math": "ρ = 4|a sin ψ|",
+      "why": "2 sin(ψ/2) cos(ψ/2) = sin ψ"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-২",
+    "title": "সমস্যা-২: y = 4 sin x − sin 2x এর x = π/2 বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "y₁ = 4 cos x − 2 cos 2x = 2",
+      "why": "অন্তরীকরণ করে x = π/2 বসাই; cos(π/2)=0, cos π=−1।"
+     },
+     {
+      "math": "y₂ = −4 sin x + 4 sin 2x = −4",
+      "why": "আবার অন্তরীকরণ; sin π = 0।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">(1+y₁²)<sup>3/2</sup></span><span class=\"bot\">y₂</span></span>",
+      "why": "কার্তেসীয় বক্ররেখার ব্যাসার্ধের সূত্রে y₁ ও y₂ বসাই; ব্যাসার্ধ দৈর্ঘ্য বলে ধনাত্মক মান নিই।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">5√5</span><span class=\"bot\">4</span></span>",
+      "why": "(1+4)<sup>3/2</sup> = 5√5, আর |−4| = 4।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৩",
+    "title": "সমস্যা-৩: y = tan x এর x = π/4 বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "y₁ = sec²x = 2",
+      "why": "sec(π/4) = √2, তাই বর্গ 2।"
+     },
+     {
+      "math": "y₂ = 2 sec²x tan x = 4",
+      "why": "sec²x-এ চেইন রুল; tan(π/4)=1।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">5√5</span><span class=\"bot\">4</span></span>",
+      "why": "কার্তেসীয় বক্ররেখার ব্যাসার্ধের সূত্রে y₁ ও y₂ বসাই; ব্যাসার্ধ দৈর্ঘ্য বলে ধনাত্মক মান নিই।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৪",
+    "title": "সমস্যা-৪: y² = 4ax এর (x, y) বিন্দুতে বক্রতার ব্যাসার্ধ (a > 0)।",
+    "steps": [
+     {
+      "math": "y = 2√a √x",
+      "why": "উপরের শাখা ধরে y আলাদা করি; নিচের শাখায়ও ρ-এর মান একই।"
+     },
+     {
+      "math": "y₁ = <span class=\"frac\"><span class=\"top\">√a</span><span class=\"bot\">√x</span></span> , y₂ = −<span class=\"frac\"><span class=\"top\">√a</span><span class=\"bot\">2x<sup>3/2</sup></span></span>",
+      "why": "x<sup>1/2</sup> ও x<sup>−1/2</sup> এর ঘাতের নিয়ম।"
+     },
+     {
+      "math": "1 + y₁² = <span class=\"frac\"><span class=\"top\">x+a</span><span class=\"bot\">x</span></span>",
+      "why": "লসাগু করে একটি ভগ্নাংশ।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">2(x+a)<sup>3/2</sup></span><span class=\"bot\">√a</span></span>",
+      "why": "ভাগের বদলে উল্টে গুণ করলে x<sup>3/2</sup> কেটে যায়।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৫",
+    "title": "সমস্যা-৫: x³ + y³ = 3axy এর (3a/2, 3a/2) বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "x² + y²y₁ = ay + axy₁",
+      "why": "অব্যক্ত অন্তরীকরণ করে 3 দিয়ে ভাগ; xy-এ গুণের নিয়ম।"
+     },
+     {
+      "math": "y₁ = <span class=\"frac\"><span class=\"top\">ay−x²</span><span class=\"bot\">y²−ax</span></span> = −1",
+      "why": "বিন্দু বসালে লব ও হর সমান মানের, বিপরীত চিহ্নের।"
+     },
+     {
+      "math": "2x + 2yy₁² + y²y₂ − 2ay₁ − axy₂ = 0",
+      "why": "আগের লাইন আবার অন্তরীকরণ।"
+     },
+     {
+      "math": "y₂ = −<span class=\"frac\"><span class=\"top\">32</span><span class=\"bot\">3a</span></span>",
+      "why": "মান বসালে <span class=\"frac\"><span class=\"top\">3a²</span><span class=\"bot\">4</span></span>y₂ + 8a = 0 হয়।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">3√2|a|</span><span class=\"bot\">16</span></span>",
+      "why": "(1+1)<sup>3/2</sup> = 2√2"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৬",
+    "title": "সমস্যা-৬: <span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">9</span></span> + <span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">4</span></span> = 1 এর (0, 2) বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">9</span></span> + <span class=\"frac\"><span class=\"top\">yy₁</span><span class=\"bot\">4</span></span> = 0",
+      "why": "অন্তরীকরণ করে 2 দিয়ে ভাগ।"
+     },
+     {
+      "math": "y₁ = 0",
+      "why": "x = 0, y = 2 বসাই। এখানে স্পর্শক অনুভূমিক।"
+     },
+     {
+      "math": "<span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">9</span></span> + <span class=\"frac\"><span class=\"top\">y₁²</span><span class=\"bot\">4</span></span> + <span class=\"frac\"><span class=\"top\">yy₂</span><span class=\"bot\">4</span></span> = 0 ⇒ y₂ = −<span class=\"frac\"><span class=\"top\">2</span><span class=\"bot\">9</span></span>",
+      "why": "আবার অন্তরীকরণ করে মান বসাই।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">9</span><span class=\"bot\">2</span></span>",
+      "why": "কার্তেসীয় বক্ররেখার ব্যাসার্ধের সূত্রে y₁ ও y₂ বসাই; ব্যাসার্ধ দৈর্ঘ্য বলে ধনাত্মক মান নিই।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৭",
+    "title": "সমস্যা-৭: দেখাও: <span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">a²</span></span>+<span class=\"frac\"><span class=\"top\">y²</span><span class=\"bot\">b²</span></span>=1 এর বৃহৎ অক্ষের প্রান্তে ρ = উপকেন্দ্রিক লম্বের অর্ধেক।",
+    "steps": [
+     {
+      "math": "প্রান্তবিন্দু (±a, 0) ; লম্ব = <span class=\"frac\"><span class=\"top\">2b²</span><span class=\"bot\">a</span></span>",
+      "why": "এখানে স্পর্শক খাড়া, y₁ অসীম। তাই y-এর সাপেক্ষে অন্তরীকরণ করব (a > b)।"
+     },
+     {
+      "math": "x₁ = <span class=\"frac\"><span class=\"top\">dx</span><span class=\"bot\">dy</span></span> = −<span class=\"frac\"><span class=\"top\">a²y</span><span class=\"bot\">b²x</span></span> = 0",
+      "why": "y = 0 বসাই।"
+     },
+     {
+      "math": "x₂ = −<span class=\"frac\"><span class=\"top\">a⁴</span><span class=\"bot\">b²x³</span></span>",
+      "why": "ভাগের নিয়মে অন্তরীকরণ, তারপর b²x² + a²y² = a²b² ব্যবহার।"
+     },
+     {
+      "math": "|x₂| = <span class=\"frac\"><span class=\"top\">a</span><span class=\"bot\">b²</span></span>",
+      "why": "x = ±a বসাই।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">(1+x₁²)<sup>3/2</sup></span><span class=\"bot\">|x₂|</span></span> = <span class=\"frac\"><span class=\"top\">b²</span><span class=\"bot\">a</span></span>",
+      "why": "এটাই <span class=\"frac\"><span class=\"top\">2b²</span><span class=\"bot\">a</span></span> এর অর্ধেক। (প্রমাণিত)"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৮",
+    "title": "সমস্যা-৮: x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup> এর যেকোনো বিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "y₁ = −<span class=\"frac\"><span class=\"top\">y<sup>1/3</sup></span><span class=\"bot\">x<sup>1/3</sup></span></span>",
+      "why": "অব্যক্ত অন্তরীকরণ।"
+     },
+     {
+      "math": "1 + y₁² = <span class=\"frac\"><span class=\"top\">a<sup>2/3</sup></span><span class=\"bot\">x<sup>2/3</sup></span></span>",
+      "why": "লবে x<sup>2/3</sup>+y<sup>2/3</sup> = a<sup>2/3</sup> বসাই।"
+     },
+     {
+      "math": "2y₁y₂ = −<span class=\"frac\"><span class=\"top\">2</span><span class=\"bot\">3</span></span>a<sup>2/3</sup>x<sup>−5/3</sup>",
+      "why": "আগের লাইনটাই অন্তরীকরণ করলে হিসাব সহজ।"
+     },
+     {
+      "math": "y₂ = <span class=\"frac\"><span class=\"top\">a<sup>2/3</sup></span><span class=\"bot\">3x<sup>4/3</sup>y<sup>1/3</sup></span></span>",
+      "why": "y₁ বসিয়ে y₂ আলাদা করি।"
+     },
+     {
+      "math": "ρ = 3|axy|<sup>1/3</sup>",
+      "why": "(1+y₁²)<sup>3/2</sup> = a/x, তারপর y₂ দিয়ে ভাগ।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-৯",
+    "title": "সমস্যা-৯: 2y = x² এর মূলবিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "y = px + <span class=\"frac\"><span class=\"top\">qx²</span><span class=\"bot\">2</span></span> + …",
+      "why": "ম্যাকলরিন ধারা; মূলবিন্দুতে p = y₁, q = y₂।"
+     },
+     {
+      "math": "px + <span class=\"frac\"><span class=\"top\">qx²</span><span class=\"bot\">2</span></span> = <span class=\"frac\"><span class=\"top\">x²</span><span class=\"bot\">2</span></span>",
+      "why": "সমীকরণে বসাই।"
+     },
+     {
+      "math": "p = 0 , q = 1",
+      "why": "দুই পাশের x ও x² এর সহগ সমান।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">(1+p²)<sup>3/2</sup></span><span class=\"bot\">q</span></span> = 1",
+      "why": "সূত্রে p, q বসাই।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১০",
+    "title": "সমস্যা-১০: y² = 3xy − 2x² + x³ − y⁴ এর মূলবিন্দুতে বক্রতার ব্যাসার্ধ।",
+    "steps": [
+     {
+      "math": "y = px + <span class=\"frac\"><span class=\"top\">qx²</span><span class=\"bot\">2</span></span> + …",
+      "why": "বসালে y⁴ থেকে x⁴ বা বড় ঘাত আসে, তাই বাদ।"
+     },
+     {
+      "math": "x²: p² = 3p − 2 ⇒ p = 1, 2",
+      "why": "মূলবিন্দুতে রেখার দুটি শাখা, তাই দুটি ঢাল।"
+     },
+     {
+      "math": "x³: pq = <span class=\"frac\"><span class=\"top\">3q</span><span class=\"bot\">2</span></span> + 1",
+      "why": "x³ এর সহগ সমান করি।"
+     },
+     {
+      "math": "p=1 ⇒ q=−2 ; p=2 ⇒ q=2",
+      "why": "প্রতিটি শাখার q আলাদা।"
+     },
+     {
+      "math": "ρ = √2 এবং <span class=\"frac\"><span class=\"top\">5√5</span><span class=\"bot\">2</span></span>",
+      "why": "প্রতি জোড়া p, q সূত্রে বসিয়ে ধনাত্মক মান নিই।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১১",
+    "title": "সমস্যা-১১: xy = 16 এর (4, 4) বিন্দুতে বক্রতার কেন্দ্র।",
+    "steps": [
+     {
+      "math": "y₁ = −<span class=\"frac\"><span class=\"top\">16</span><span class=\"bot\">x²</span></span> = −1",
+      "why": "y = 16/x থেকে।"
+     },
+     {
+      "math": "y₂ = <span class=\"frac\"><span class=\"top\">32</span><span class=\"bot\">x³</span></span> = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span>",
+      "why": "আবার অন্তরীকরণ।"
+     },
+     {
+      "math": "α = x − <span class=\"frac\"><span class=\"top\">y₁(1+y₁²)</span><span class=\"bot\">y₂</span></span> , β = y + <span class=\"frac\"><span class=\"top\">1+y₁²</span><span class=\"bot\">y₂</span></span>",
+      "why": "(α, β) হলো বক্রতার কেন্দ্র। এই দুই সূত্রে বিন্দু, y₁ ও y₂ বসাতে হয়।"
+     },
+     {
+      "math": "কেন্দ্র (8, 8)",
+      "why": "α = 4 + 4, β = 4 + 4"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১২",
+    "title": "সমস্যা-১২: x² + 4y² = 25 এর (3, 2) বিন্দুতে বক্রতার কেন্দ্র।",
+    "steps": [
+     {
+      "math": "x + 4yy₁ = 0 ⇒ y₁ = −<span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">8</span></span>",
+      "why": "অন্তরীকরণ করে বিন্দু বসাই।"
+     },
+     {
+      "math": "1 + 4y₁² + 4yy₂ = 0 ⇒ y₂ = −<span class=\"frac\"><span class=\"top\">25</span><span class=\"bot\">128</span></span>",
+      "why": "আবার অন্তরীকরণ; 1 + 36/64 = 100/64।"
+     },
+     {
+      "math": "α = x − <span class=\"frac\"><span class=\"top\">y₁(1+y₁²)</span><span class=\"bot\">y₂</span></span> , β = y + <span class=\"frac\"><span class=\"top\">1+y₁²</span><span class=\"bot\">y₂</span></span>",
+      "why": "(α, β) হলো বক্রতার কেন্দ্র। এই দুই সূত্রে বিন্দু, y₁ ও y₂ বসাতে হয়।"
+     },
+     {
+      "math": "কেন্দ্র (<span class=\"frac\"><span class=\"top\">81</span><span class=\"bot\">100</span></span>, −<span class=\"frac\"><span class=\"top\">96</span><span class=\"bot\">25</span></span>)",
+      "why": "1 + y₁² = 73/64; α = 3 − 219/100, β = 2 − 146/25।"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৩",
+    "title": "সমস্যা-১৩: x² = 4ay এর (2a, a) বিন্দুতে বক্রতার ব্যাসার্ধ ও কেন্দ্র।",
+    "steps": [
+     {
+      "math": "y₁ = <span class=\"frac\"><span class=\"top\">x</span><span class=\"bot\">2a</span></span> = 1 , y₂ = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2a</span></span>",
+      "why": "দুইবার অন্তরীকরণ।"
+     },
+     {
+      "math": "ρ = 4√2 a",
+      "why": "2√2 ÷ (1/2a); a > 0 ধরা।"
+     },
+     {
+      "math": "α = x − <span class=\"frac\"><span class=\"top\">y₁(1+y₁²)</span><span class=\"bot\">y₂</span></span> , β = y + <span class=\"frac\"><span class=\"top\">1+y₁²</span><span class=\"bot\">y₂</span></span>",
+      "why": "(α, β) হলো বক্রতার কেন্দ্র। এই দুই সূত্রে বিন্দু, y₁ ও y₂ বসাতে হয়।"
+     },
+     {
+      "math": "কেন্দ্র (−2a, 5a)",
+      "why": "α = 2a − 4a, β = a + 4a"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৪",
+    "title": "সমস্যা-১৪: √x + √y = √a এর বক্রতা কেন্দ্র (α, β) হলে দেখাও α + β = 3(x + y)।",
+    "steps": [
+     {
+      "math": "y₁ = −<span class=\"frac\"><span class=\"top\">√y</span><span class=\"bot\">√x</span></span>",
+      "why": "অব্যক্ত অন্তরীকরণ।"
+     },
+     {
+      "math": "y₂ = <span class=\"frac\"><span class=\"top\">√a</span><span class=\"bot\">2x<sup>3/2</sup></span></span>",
+      "why": "ভাগের নিয়ম, y₁ বসাই, শেষে √x+√y = √a।"
+     },
+     {
+      "math": "α = x + <span class=\"frac\"><span class=\"top\">2√y(x+y)</span><span class=\"bot\">√a</span></span>",
+      "why": "কেন্দ্রের সূত্রে বসাই; 1+y₁² = (x+y)/x।"
+     },
+     {
+      "math": "β = y + <span class=\"frac\"><span class=\"top\">2√x(x+y)</span><span class=\"bot\">√a</span></span>",
+      "why": "একইভাবে β।"
+     },
+     {
+      "math": "α + β = 3(x + y)",
+      "why": "যোগ করলে (√x+√y)/√a = 1, তাই x+y+2(x+y)। (প্রমাণিত)"
+     }
+    ]
+   },
+   {
+    "label": "সমস্যা-১৫",
+    "title": "সমস্যা-১৫: y = x² − 6x + 10 এর (3, 1) বিন্দুতে বক্রতার বৃত্তের সমীকরণ।",
+    "steps": [
+     {
+      "math": "y₁ = 2x − 6 = 0 , y₂ = 2",
+      "why": "x = 3 বসাই।"
+     },
+     {
+      "math": "ρ = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">2</span></span>",
+      "why": "(1+0)<sup>3/2</sup> ÷ 2"
+     },
+     {
+      "math": "কেন্দ্র (3, <span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">2</span></span>)",
+      "why": "α = 3 (কারণ y₁ = 0), β = 1 + 1/2।"
+     },
+     {
+      "math": "(x−3)² + (y−<span class=\"frac\"><span class=\"top\">3</span><span class=\"bot\">2</span></span>)² = <span class=\"frac\"><span class=\"top\">1</span><span class=\"bot\">4</span></span>",
+      "why": "বৃত্তের সূত্র (x−α)² + (y−β)² = ρ²।"
+     },
+     {
+      "math": "x² + y² − 6x − 3y + 11 = 0",
+      "why": "বর্গ খুলে সরল করি।"
+     }
+    ]
+   }
+  ]
+ }
+}
